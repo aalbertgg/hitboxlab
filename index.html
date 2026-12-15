@@ -238,13 +238,30 @@ const CARS = Object.entries(LISTS).flatMap(([hb, n]) => n.map(name => ({ name, h
 const carByName = n => CARS.find(c => c.name === n);
 const escapeCarName = n => n.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const HOW = {
-  'Octane':'Coche por defecto, gratis desde el inicio.','Fennec':'Blueprints, Item Shop (500 créditos), Trade-Ins o Drops.','Backfire':'New Driver Challenges (F2P) o completando partidos.','Takumi':'Drops, Item Shop, Trade-Ins o Blueprints.','Dominus GT':'Blueprints, Item Shop (500 créditos) o Trade-Ins.','Road Hog':'New Driver Challenges (F2P) o completando partidos.','Bone Shaker':'Item Shop (pack DLC de Hot Wheels), disponible ocasionalmente.','Dingo':'Blueprints (Auriga Series), Item Shop (500 créditos), Trade-Ins o Drops.','Twinzer':'Blueprints, Trade-Ins o Item Shop.','Octane ZSR':'Blueprints (Champions Crate 4), Trade-Ins o Item Shop.',
-  'Dominus':'Gratis para todos los jugadores.','BMW M240i':'Item Shop, bundle BMW M240i (1,100 créditos).','McLaren 570S':'Item Shop, bundle McLaren 570S (2,000 créditos).','Diestro':'Blueprints (Ferocity Series), Item Shop (500 créditos) o Trade-Ins.','Hotshot':'New Driver Challenges (F2P).','Nissan Fairlady Z':'Rocket Pass Premium, temporada 15. Ya no disponible.','Porsche 911 Turbo':'Rocket Pass Premium, temporada 12. Ya no disponible.','Lamborghini Huracán STO':'Item Shop, bundle (2,000 créditos).','Imperator DT5':'Blueprints (Velocity Crate), Trade-Ins o Item Shop.','Werewolf':'Blueprints (Victory Crate), Trade-Ins o Item Shop.',
-  "'16 Batmobile":'Item Shop: Batman Halloween Bundle (2,000 créditos) o bundle individual (800).','Mantis':'Blueprints (Nitro Crate), Item Shop (500 créditos) o Trade-Ins.','Sentinel':'Blueprints (Vindicator Crate), Item Shop (500 créditos) o Trade-Ins.','Paladin':'New Driver Challenges (F2P) o completando partidos.','Centio V17':'Blueprints (Overdrive Crate), Trade-Ins o Item Shop.','Artemis':'Rocket Pass 2 (Premium). Ya no disponible.','Twin Mill III':'DLC Hot Wheels (Legacy). Ya no disponible directamente.','Artemis GXT':'Variante GXT del Rocket Pass 2. Ya no disponible.','Artemis G1':'Variante G1 del Rocket Pass 2. Ya no disponible.',
-  'Breakout':'Coche por defecto, gratis desde el inicio.','Breakout Type-S':'Blueprints (Champions Crate 3), Trade-Ins o Item Shop.','Animus GP':'Blueprints (Overdrive Crate / Golden Gift Series), Item Shop (500 créditos) o Trade-Ins.','Cyclone':'Blueprints (Zephyr Crate), Trade-Ins o Item Shop.','Komodo':'Blueprints, Item Shop o Trade-Ins. Clasificado como Exotic.','Samurai':'Blueprints (Triumph Crate), Trade-Ins o Item Shop.',
-  'Endo':'Blueprints (Turbo Crate / Golden Egg Series), Item Shop (500 créditos) o Trade-Ins.',"'99 Nissan Skyline GT-R R34":'Item Shop, Fast & Furious Bundle (2,800 créditos); también vía Fortnite.','Tesla Cybertruck':'Evento Summer Road Trip (julio-agosto 2024) o bundle (2,800 créditos). Ya no disponible.','X-Devil':'New Driver Challenges (F2P).','X-Devil MK2':'Blueprints (Champions Crate 2), Trade-Ins o Item Shop.','Nimbus':'Blueprints (Elevation Crate), Trade-Ins o Item Shop.','Esper':'Drops, Item Shop o Trade-Ins.','Venom':'New Driver Challenges (F2P) o completando partidos.','Jäger 619 RS':'Blueprints (Accelerator Crate), Trade-Ins o Item Shop.','Insidio':'Blueprints, Trade-Ins o Item Shop.',
-  'Merc':'Coche por defecto, gratis desde el inicio.','Battle Bus':'Gratis en la página de Add-Ons de Epic Games Store (evento Llama-Rama).'
+  "Octane": "Coche inicial gratuito según el sistema de nuevos pilotos.",
+  "Breakout": "Coche inicial gratuito según el sistema de nuevos pilotos.",
+  "Merc": "Coche inicial gratuito según el sistema de nuevos pilotos.",
+  "Fennec": "Se estrenó en la serie Totally Awesome (2019) y ha aparecido en lotes de tienda. Disponibilidad y precio actuales sin verificar.",
+  "Dingo": "Serie Auriga (2021). Disponibilidad y precio actuales sin verificar.",
+  "Diestro": "Serie Ferocity (2019). Disponibilidad y precio actuales sin verificar.",
+  "Insidio": "Serie de la temporada 1 (2020). Disponibilidad y precio actuales sin verificar.",
+  "Mantis": "Caja Nitro (2017), antes del sistema actual de planos. Disponibilidad y precio actuales sin verificar.",
+  "BMW M240i": "Lote de tienda anunciado en 2021. Disponibilidad y precio actuales sin verificar.",
+  "McLaren 570S": "Lote de tienda que regresó en 2021. Disponibilidad y precio actuales sin verificar.",
+  "Lamborghini Huracán STO": "Lote de tienda anunciado en 2021. Disponibilidad y precio actuales sin verificar.",
+  "Nissan Fairlady Z": "Rocket Pass Premium de la temporada 15 (2024). Disponibilidad y precio actuales sin verificar.",
+  "Nissan Fairlady Z RLE": "Variante de la temporada 15 (2024). Disponibilidad y precio actuales sin verificar.",
+  "Porsche 911 Turbo": "Rocket Pass de la temporada 12 (2023). Disponibilidad y precio actuales sin verificar.",
+  "Tesla Cybertruck": "Evento Summer Road Trip (2024). Disponibilidad y precio actuales sin verificar.",
+  "Battle Bus": "Recompensa del evento Llama-Rama (2020). Disponibilidad y precio actuales sin verificar.",
+  "Armadillo": "Exclusivo de Xbox según la clasificación oficial. Disponibilidad y precio actuales sin verificar.",
+  "Hogsticker": "Exclusivo de Xbox según la clasificación oficial. Disponibilidad y precio actuales sin verificar.",
+  "Mario NSR": "Exclusivo de Nintendo según la clasificación oficial. Disponibilidad y precio actuales sin verificar.",
+  "Luigi NSR": "Exclusivo de Nintendo según la clasificación oficial. Disponibilidad y precio actuales sin verificar.",
+  "Samus’ Gunship": "Exclusivo de Nintendo según la clasificación oficial. Disponibilidad y precio actuales sin verificar.",
+  "Sweet Tooth": "Exclusivo de PlayStation según la clasificación oficial. Disponibilidad y precio actuales sin verificar."
 };
+const howFor = name => HOW[name] || "Disponibilidad pendiente de verificar.";
 const TOP = { octane:['Fennec','~72% de los pros en el Mundial 2025, según una estimación (Octane clásico, ~18%)'], dominus:['Dominus','~7% de los pros en el Mundial 2025, según una estimación'], plank:["'16 Batmobile",'Históricamente el DLC más popular'], breakout:['Breakout','Uso ocasional'], hybrid:['Endo','Popular entre freestylers'], merc:['Merc','Uso muy nicho'] };
 const TOTAL = Object.fromEntries(Object.entries(LISTS).map(([key, cars]) => [key, cars.length]));
 const TOP10 = [
@@ -252,16 +269,56 @@ const TOP10 = [
   ["'16 Batmobile",'Plank','B','Históricamente #1 DLC'],['Mantis','Plank','B','Popular en OCE'],['Takumi','Octane','A','Uso por pros alternativos'],['Dingo','Octane','B','Creciendo en popularidad'],["'99 Nissan Skyline GT-R R34",'Hybrid','A','Popular entre fans de Fast & Furious']
 ];
 const METHODS = [
-  ['Coches por defecto','Octane, Breakout y Merc están disponibles desde el primer momento.'],
-  ['New Driver Challenges','Completarlos desbloquea Backfire, Gizmo, Road Hog, X-Devil, Dominus, Hotshot, Paladin y Venom.'],
-  ['Blueprints','Tras una partida puede caer un Blueprint que se construye con créditos (500-800). Es el método principal para los coches Import.'],
-  ['Item Shop','Rotación diaria o semanal con coches a la venta por créditos (500-2,800 según el bundle).'],
-  ['Trade-Ins','Canjea objetos elegibles de tu inventario por un objeto aleatorio de mayor rareza. No es un intercambio entre jugadores: esa función se eliminó en diciembre de 2023.'],
-  ['Rocket Pass Premium','Coches de temporada (1,000 créditos). Algunos ya no están disponibles al terminar la temporada.'],
-  ['Eventos especiales','Llama-Rama (Battle Bus), Summer Road Trip (Cybertruck) o Haunted Hallows (Batmobiles), por tiempo limitado.'],
-  ['Drops','Recompensas de torneos diarios o semanales y de eventos, que pueden incluir coches.'],
-  ['Epic Games Store','Algunos coches, como el Battle Bus, se reclaman gratis en la página de Add-Ons.'],
-  ['Cross-game con Fortnite','Nissan Skyline, Tesla Cybertruck y BMW M240i pueden desbloquearse comprándolos en Fortnite con la cuenta de Epic vinculada.']
+  [
+    "Coches iniciales",
+    "Octane, Breakout y Merc son los coches iniciales del sistema gratuito de nuevos pilotos.",
+    "https://www.rocketleague.com/news/rocket-league-challenges--a-closer-look"
+  ],
+  [
+    "Desafíos de nuevos pilotos",
+    "Los desafíos de inicio desbloquean coches y objetos comunes. Consulta tus desafíos en el juego.",
+    "https://www.epicgames.com/help/c-182/c-7261959845275/a15628314"
+  ],
+  [
+    "Blueprints",
+    "Los planos elegibles se construyen con créditos; comprueba el precio de cada plano en el juego.",
+    "https://www.rocketleague.com/news/season-1-series-arrives-october-19"
+  ],
+  [
+    "Item Shop",
+    "La tienda ofrece objetos y lotes por tiempo limitado; precios y disponibilidad dependen de la oferta activa.",
+    "https://www.epicgames.com/help/c-ategory_rocketleague/c-rocketleague_gameplay/a22627959"
+  ],
+  [
+    "Trade-Ins",
+    "Canjea objetos elegibles por otro de mayor rareza. El intercambio entre jugadores se eliminó en diciembre de 2023.",
+    "https://www.epicgames.com/help/c-1/a20042311?lang=en-US"
+  ],
+  [
+    "Rocket Pass",
+    "Las recompensas dependen de la temporada y de la vía gratuita o Premium.",
+    "https://www.epicgames.com/help/c-37599050/c-32343914/a22907429?lang=en-US"
+  ],
+  [
+    "Eventos especiales",
+    "Algunos desafíos de eventos conceden recompensas; no garantizan que un coche pasado vuelva.",
+    "https://www.epicgames.com/help/c-182/c-7261959845275/a18613196"
+  ],
+  [
+    "Drops",
+    "Se consiguen mediante desafíos y Rocket Pass gratuito; su contenido es aleatorio.",
+    "https://www.epicgames.com/help/c-37599050/c-7261959845275/a14511906"
+  ],
+  [
+    "Epic Games Store",
+    "Consulta los complementos y ofertas vigentes de la tienda; no presupongas que los antiguos siguen disponibles.",
+    "https://store.epicgames.com/p/rocket-league"
+  ],
+  [
+    "Cross-game con Fortnite",
+    "Solo determinados objetos compatibles se comparten entre los juegos con la misma cuenta Epic.",
+    "https://www.rocketleague.com/news/patch-notes-v2-34"
+  ]
 ];
 const MAXD = { length:131.49, width:84.67, height:41.66, angle:0.98 };
 
@@ -383,7 +440,7 @@ function update() {
   for (const t of ['blue', 'orange']) {
     const h = hbOf(t);
     $('tag-' + t).textContent = 'Hitbox ' + h.name;
-    $('how-' + t).textContent = HOW[state[t]] ? 'Cómo conseguirlo: ' + HOW[state[t]] : 'Disponibilidad pendiente de verificar.';
+    $('how-' + t).textContent = 'Cómo conseguirlo: ' + howFor(state[t]);
     $('top-' + t).style.cssText = `width:${h.length/140*100}%;height:${h.width/95*100}%`;
     $('side-' + t).style.cssText = `width:${h.length/140*100}%;height:${h.height/95*100}%`;
     $('dims-' + t).innerHTML = [['Largo',h.length.toFixed(1),'uu'],['Ancho',h.width.toFixed(1),'uu'],['Alto',h.height.toFixed(1),'uu'],['Ángulo',(h.angle>0?'+':'')+h.angle.toFixed(2),'°']]
@@ -442,20 +499,20 @@ function buildExtra() {
       <header><h3 class="font-display text-xl font-black uppercase">Hitbox ${h.name}</h3><p class="text-sm text-muted-foreground">${h.tagline} · ${TOTAL[k]} coches en el catálogo</p></header>
       ${sketch(h)}
       <p class="text-base"><span class="font-semibold text-team-blue">Más usado: ${top}.</span> <span class="text-muted-foreground">${why}.</span></p>
-      <p class="text-sm text-muted-foreground">Cómo conseguirlo: ${HOW[top]}</p>
+      <p class="text-sm text-muted-foreground">Cómo conseguirlo: ${howFor(top)}</p>
       <p class="text-sm text-muted-foreground">Coches destacados: ${LISTS[k].slice(0, 10).map(escapeCarName).join(', ')}.</p>
       <div class="mt-auto flex gap-2">
         <button type="button" data-team="blue" data-car="${top}" class="flex-1 rounded-md border border-team-blue/40 bg-team-blue/10 px-3 py-2 font-display text-[11px] font-bold uppercase tracking-wider text-team-blue">${top} como A</button>
         <button type="button" data-team="orange" data-car="${top}" class="flex-1 rounded-md border border-team-orange/40 bg-team-orange/10 px-3 py-2 font-display text-[11px] font-bold uppercase tracking-wider text-team-orange">${top} como B</button>
       </div></div>`;
   }).join('');
-  const rows = TOP10.map(([n, hb, tier, use], i) => `<tr class="border-t border-border"><td class="py-2 pr-3 font-display text-team-blue">${i+1}</td><td class="py-2 pr-3 font-semibold">${n}</td><td class="py-2 pr-3">${hb}</td><td class="py-2 pr-3 font-display">${tier}</td><td class="py-2 pr-3 text-muted-foreground">${use}</td><td class="py-2 text-muted-foreground">${HOW[n]}</td></tr>`).join('');
+  const rows = TOP10.map(([n, hb, tier, use], i) => `<tr class="border-t border-border"><td class="py-2 pr-3 font-display text-team-blue">${i+1}</td><td class="py-2 pr-3 font-semibold">${n}</td><td class="py-2 pr-3">${hb}</td><td class="py-2 pr-3 font-display">${tier}</td><td class="py-2 pr-3 text-muted-foreground">${use}</td><td class="py-2 text-muted-foreground">${howFor(n)}</td></tr>`).join('');
   $('extra').innerHTML =
-    `<p class="rounded-md border border-border bg-secondary/60 px-4 py-3 text-sm text-muted-foreground">Catálogo de hitboxes basado en <a href="https://www.epicgames.com/help/c-37599050/c-32343914/a20257614?lang=es-ES" target="_blank" rel="noopener noreferrer" class="underline">la ayuda de Epic Games</a>, revisado el 15 de diciembre de 2026. Todos los coches del catálogo se pueden seleccionar arriba; su disponibilidad no está garantizada. Los demás datos de adquisición y uso profesional son del 1 de octubre de 2026 y pueden cambiar.</p>` +
+    `<p class="rounded-md border border-border bg-secondary/60 px-4 py-3 text-sm text-muted-foreground">Catálogo de hitboxes basado en <a href="https://www.epicgames.com/help/c-37599050/c-32343914/a20257614?lang=es-ES" target="_blank" rel="noopener noreferrer" class="underline">la ayuda de Epic Games</a>, revisado el 15 de diciembre de 2026. Todos los coches del catálogo se pueden seleccionar arriba; su disponibilidad no está garantizada. La información de adquisición distingue lanzamientos históricos de disponibilidad actual. Consulta los precios vigentes en el juego.</p>` +
     sec('Qué usan los profesionales', `${box()}<p class="mb-4 text-muted-foreground">Fennec y Octane comparten hitbox, así que más del 90% de los profesionales juega con el hitbox Octane. No hay estadística oficial: los porcentajes son aproximados (Mundial de 2025, según una web especializada) y coinciden en que el Fennec es el coche más usado.</p><ul class="flex flex-col gap-3">${pro}</ul></div>`) +
     sec('Explora los 6 hitboxes', `<div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">${explore}</div>`) +
     sec('Los 10 coches más usados', `${box('overflow-x-auto')}<table class="w-full min-w-[720px] text-left text-sm"><thead class="font-display text-xs uppercase tracking-wider text-muted-foreground"><tr><th class="pb-2">#</th><th class="pb-2">Coche</th><th class="pb-2">Hitbox</th><th class="pb-2">Tier</th><th class="pb-2">Uso</th><th class="pb-2">Cómo conseguirlo</th></tr></thead><tbody>${rows}</tbody></table></div>`) +
-    sec('Cómo conseguir coches', `<div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">${METHODS.map(([t, d]) => `${box()}<h3 class="mb-1 font-display text-sm font-bold uppercase tracking-wider text-team-orange">${t}</h3><p class="text-base leading-snug text-muted-foreground">${d}</p></div>`).join('')}</div>`);
+    sec('Cómo conseguir coches', `<div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">${METHODS.map(([t, d, source]) => `${box()}<h3 class="mb-1 font-display text-sm font-bold uppercase tracking-wider text-team-orange">${t}</h3><p class="text-base leading-snug text-muted-foreground">${d}</p><a href="${source}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-block text-xs underline text-muted-foreground">Fuente oficial</a></div>`).join('')}</div>`);
 }
 $('extra').addEventListener('click', e => {
   const b = e.target.closest('button[data-car]'); if (!b) return;
