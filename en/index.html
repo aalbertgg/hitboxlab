@@ -185,82 +185,47 @@ tailwind.config = { theme: { extend: {
   </footer>
 </main>
 
+<script src="/assets/hitbox-data.js"></script>
 <script>
 // ================= BASE DE DATOS =================
 const PERF = { control:'Ball control', aerial:'Aerial play', fifty:'50/50 challenges', reach:'Shot reach', stability:'Stability' };
 const HB = {
-  octane: { name:'Octane', tagline:'The all-rounder', length:118.01, width:84.20, height:36.16, angle:-0.55,
-    perf:{control:88,aerial:92,fifty:82,reach:70,stability:80},
+  octane: { ...HITBOX_DATA.hitboxes.octane, tagline:'The all-rounder',
     desc:'Compact and tall, almost cubic. The most balanced hitbox in the game and the favorite of the competitive scene thanks to its versatility in any position.',
     pros:['Great height that helps win 50/50s and block shots','Very predictable aerial rotation thanks to its compact shape','Excellent for ceiling dribbles and close control'],
     cons:['Shorter length: harder to reach distant balls','Powerful shots are slightly harder than with long hitboxes'],
     ideal:['All-round players','Aerials','Dribbling'] },
-  dominus: { name:'Dominus', tagline:'Flick master', length:127.93, width:83.28, height:31.30, angle:-0.96,
-    perf:{control:80,aerial:78,fifty:76,reach:90,stability:78},
+  dominus: { ...HITBOX_DATA.hitboxes.dominus, tagline:'Flick master',
     desc:'Long and flat, with a wide nose that produces very powerful hits. Ideal for players who want strong shots and devastating flicks.',
     pros:['Flat top surface, perfect for flicks','Powerful hits thanks to its length','Good reach on shots and clears'],
     cons:['Lower height: loses more 50/50s against Octane or Merc','Slightly slower aerial turns because of its length'],
     ideal:['Strikers','Flicks','Powerful shots'] },
-  plank: { name:'Plank', tagline:'Flat and deadly', length:128.82, width:84.67, height:29.39, angle:-0.34,
-    perf:{control:72,aerial:74,fifty:70,reach:95,stability:70},
+  plank: { ...HITBOX_DATA.hitboxes.plank, tagline:'Flat and deadly',
     desc:'The lowest and widest hitbox in the game. Its very flat profile makes it a perfect board for pinches, deflections and ground-level shots.',
     pros:['Maximum front reach for deflections and redirects','Very low profile, ideal for pinches and ground shots','Great width to cover more of the goal'],
     cons:['The weakest in 50/50s because of its low height','Ceiling ball control is harder'],
     ideal:['Pinches','Redirects','Offensive play'] },
-  breakout: { name:'Breakout', tagline:'Sharp precision', length:131.49, width:80.52, height:30.30, angle:-0.98,
-    perf:{control:74,aerial:76,fifty:68,reach:92,stability:72},
+  breakout: { ...HITBOX_DATA.hitboxes.breakout, tagline:'Sharp precision',
     desc:'The longest, narrow hitbox. Its pointed nose allows very precise, controlled hits, although it demands better aim.',
     pros:['The longest length in the game, to reach everything','Precise hits thanks to its narrow tip','Excellent for volleys and long aerials'],
     cons:['Narrow: easier to miss the ball on the sides','Weak in direct collisions and 50/50s'],
     ideal:['Precise shooters','Long aerials','Volleys'] },
-  hybrid: { name:'Hybrid', tagline:'The best of both worlds', length:127.02, width:82.19, height:34.16, angle:-0.55,
-    perf:{control:82,aerial:84,fifty:78,reach:84,stability:82},
+  hybrid: { ...HITBOX_DATA.hitboxes.hybrid, tagline:'The best of both worlds',
     desc:'A middle ground between Octane and Dominus: almost as long as the Dominus but taller. It balances control and power.',
     pros:['Balance between height for 50/50s and length for shots','Very consistent in aerial play','Good for flicks without sacrificing defense'],
     cons:['Does not stand out in any specific area','Slightly less agile than the Octane in tight turns'],
     ideal:['Balance','Midfielders','Air dribbles'] },
-  merc: { name:'Merc', tagline:'The tank', length:120.72, width:76.71, height:41.66, angle:0.28,
-    perf:{control:76,aerial:68,fifty:94,reach:62,stability:90},
+  merc: { ...HITBOX_DATA.hitboxes.merc, tagline:'The tank',
     desc:'The tallest hitbox in the game, shaped like a van. It dominates collisions, blocks and demolitions, but is less agile in the air.',
     pros:['The greatest height: wins most 50/50s','Perfect for blocking shots and defending','Very stable in demolitions and physical play'],
     cons:['The narrowest: smaller side surface','Less precise and agile in aerial plays'],
     ideal:['Defense','Demolitions','Physical play'] }
 };
-const LISTS = {
-  octane:["Octane","Fennec","Backfire","Takumi","Road Hog","Bone Shaker","Dingo","Twinzer","Octane ZSR","007’s Aston Martin DB5","Armadillo","BMW 1 Series","BMW 1 Series RLE","Corlay","Fast 4WD","Fennec ZR-F","Ford F-150 RLE","Ford Mustang Mach-E RLE","Gizmo","Grog","Harbinger","Harbinger GXT","Hogsticker","Honda Civic Type R","Honda Civic Type R-LE","Jackal","Jeep Wrangler Rubicon","Jurassic Jeep Wrangler","Luigi NSR","Marauder","Mario NSR","Mudcat","Mudcat G1","Mudcat GXT","Outlaw","Outlaw GXT","Patty Wagon","Proteus","Road Hog XL","Scarab","Shokunin","Shokunin GXT","Sweet Tooth","Takumi RX-T","The Dark Knight Tumbler","Triton","Volkswagen Golf GTI","Volkswagen Golf GTI RLE","Vulcan","Xentari","Zippy"],
-  dominus:["Dominus","Dominus GT","BMW M240i","McLaren 570S","Diestro","Hotshot","Nissan Fairlady Z","Porsche 911 Turbo","Lamborghini Huracán STO","Imperator DT5","Werewolf","'89 Batmobile","007’s Aston Martin DBS","007’s Aston Martin Valhalla","Admiral","Aftershock","Batmobile (2022)","BMW M3 (E30)","BMW M4 GT3 EVO","Bumblebee","Chikara","Chikara G1","Chikara GXT","DeLorean Time Machine","Dodge Charger Daytona Scat Pack","Ecto-1","Fast & Furious Dodge Charger","Fast & Furious Dodge Charger SRT Hellcat","Ferrari 296 GTB","Ford Mustang GTD","Ford Mustang Shelby GT350R RLE","Gazella GT","Guardian","Guardian G1","Guardian GXT","Homer’s Car","Ice Charger","K.I.T.T.","Lamborghini Countach LPI 800-4","Lightning McQueen","Lockjaw","Maestro","Magnifique","Magnifique GXT","Mamba","Masamune","Maverick","Maverick G1","Maverick GXT","McLaren P1","Mercedes-AMG GT 63 S","Mercedes-Benz CLA","MR11","NASCAR Chevrolet Camaro","NASCAR Ford Mustang","NASCAR Next Gen Chevrolet Camaro (2022)","NASCAR Next Gen Ford Mustang (2022)","NASCAR Next Gen Toyota Camry (2022)","NASCAR Toyota Camry","Nemesis","Nissan Fairlady Z RLE","Nissan Z Performance Car","Peregrine TT","Porsche 911 GT3 RS","Porsche 911 Turbo RLE","Ripper","Ronin","Ronin G1","Ronin GXT","Samus’ Gunship","Scorpion","Tyranno","Tyranno GXT"],
-  plank:["'16 Batmobile","Mantis","Sentinel","Paladin","Centio V17","Artemis","Twin Mill III","Artemis GXT","Artemis G1","Bugatti Centodieci","Formula 1 2021","Formula 1 2022"],
-  breakout:["Breakout","Breakout Type-S","Animus GP","Cyclone","Komodo","Samurai","1966 Cadillac DeVille","Ace","Azura","Breakout X","Chevrolet Corvette Stingray","Chevrolet Corvette ZR1","Cyberpunk Quadra","Diesel","Emperor","Emperor II","Fast & Furious Mazda RX-7","Ferrari F40","Fuse","Mako","McLaren Senna","Megastar","Nexus","Nexus SC","Pontiac Firebird","Porsche 918 Spyder","Redline","Revolver","The Incredibile","Whiplash"],
-  hybrid:["Endo","'99 Nissan Skyline GT-R R34","Tesla Cybertruck","X-Devil","X-Devil MK2","Nimbus","Esper","Venom","Jäger 619 RS","Insidio","Beskar","Fast & Furious Pontiac Fiero","Hearse","Lamborghini Urus","Nissan Silvia","Nissan Silvia RLE","Nissan Skyline GT-R (R32)","Primo","R3MX","R3MX GXT","RAM 1500 RHO","Tygris","Void Burn"],
-  merc:["Merc","Battle Bus","Behemoth","Chevrolet Astro","Defender D7X-R","Ford Bronco Raptor RLE","Nomad","Nomad GXT","Recoil AV","Stampede","The Mystery Machine","Turtle Van"]
-};
+const LISTS = HITBOX_DATA.lists;
 const CARS = Object.entries(LISTS).flatMap(([hb, n]) => n.map(name => ({ name, hb })));
 const carByName = n => CARS.find(c => c.name === n);
 const escapeCarName = n => n.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const HOW = {
-  "Octane": "Free starter car under the new-driver system.",
-  "Breakout": "Free starter car under the new-driver system.",
-  "Merc": "Free starter car under the new-driver system.",
-  "Fennec": "Debuted in the Totally Awesome series (2019) and has appeared in shop bundles. Current availability and price not verified.",
-  "Dingo": "Auriga series (2021). Current availability and price not verified.",
-  "Diestro": "Ferocity series (2019). Current availability and price not verified.",
-  "Insidio": "Season 1 item series (2020). Current availability and price not verified.",
-  "Mantis": "Nitro Crate (2017), before the current blueprint system. Current availability and price not verified.",
-  "BMW M240i": "Shop bundle announced in 2021. Current availability and price not verified.",
-  "McLaren 570S": "Shop bundle that returned in 2021. Current availability and price not verified.",
-  "Lamborghini Huracán STO": "Shop bundle announced in 2021. Current availability and price not verified.",
-  "Nissan Fairlady Z": "Season 15 Premium Rocket Pass (2024). Current availability and price not verified.",
-  "Nissan Fairlady Z RLE": "Season 15 variant (2024). Current availability and price not verified.",
-  "Porsche 911 Turbo": "Season 12 Rocket Pass (2023). Current availability and price not verified.",
-  "Tesla Cybertruck": "Summer Road Trip event (2024). Current availability and price not verified.",
-  "Battle Bus": "Llama-Rama event reward (2020). Current availability and price not verified.",
-  "Armadillo": "Xbox exclusive according to the official classification. Current availability and price not verified.",
-  "Hogsticker": "Xbox exclusive according to the official classification. Current availability and price not verified.",
-  "Mario NSR": "Nintendo exclusive according to the official classification. Current availability and price not verified.",
-  "Luigi NSR": "Nintendo exclusive according to the official classification. Current availability and price not verified.",
-  "Samus’ Gunship": "Nintendo exclusive according to the official classification. Current availability and price not verified.",
-  "Sweet Tooth": "PlayStation exclusive according to the official classification. Current availability and price not verified."
-};
+const HOW = HITBOX_DATA.acquisition.en;
 const howFor = name => HOW[name] || "Availability not yet verified.";
 const TOP = { octane:['Fennec','~72% of pros at the 2025 World Championship, per an estimate (classic Octane, ~18%)'], dominus:['Dominus','~7% of pros at the 2025 World Championship, per an estimate'], plank:["'16 Batmobile",'Historically the most popular DLC'], breakout:['Breakout','Occasional use'], hybrid:['Endo','Popular with freestylers'], merc:['Merc','Very niche use'] };
 const TOTAL = Object.fromEntries(Object.entries(LISTS).map(([key, cars]) => [key, cars.length]));
@@ -320,7 +285,7 @@ const METHODS = [
     "https://www.rocketleague.com/news/patch-notes-v2-34"
   ]
 ];
-const MAXD = { length:131.49, width:84.67, height:41.66, angle:0.98 };
+const MAXD = Object.fromEntries(['length','width','height','angle'].map(k => [k, Math.max(...Object.values(HB).map(h => Math.abs(h[k])))]));
 
 // ================= UTILIDADES =================
 const $ = id => document.getElementById(id);
