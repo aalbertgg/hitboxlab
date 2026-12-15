@@ -227,15 +227,16 @@ const HB = {
     ideal:['Defense','Demolitions','Physical play'] }
 };
 const LISTS = {
-  octane:['Octane','Fennec','Backfire','Takumi','Road Hog','Bone Shaker','Dingo','Twinzer','Octane ZSR'],
-  dominus:['Dominus','Dominus GT','BMW M240i','McLaren 570S','Diestro','Hotshot','Nissan Fairlady Z','Porsche 911 Turbo','Lamborghini Huracán STO','Imperator DT5','Werewolf'],
-  plank:["'16 Batmobile",'Mantis','Sentinel','Paladin','Centio V17','Artemis','Twin Mill III','Artemis GXT','Artemis G1'],
-  breakout:['Breakout','Breakout Type-S','Animus GP','Cyclone','Komodo','Samurai'],
-  hybrid:['Endo',"'99 Nissan Skyline GT-R R34",'Tesla Cybertruck','X-Devil','X-Devil MK2','Nimbus','Esper','Venom','Jäger 619 RS','Insidio'],
-  merc:['Merc','Battle Bus']
+  octane:["Octane","Fennec","Backfire","Takumi","Road Hog","Bone Shaker","Dingo","Twinzer","Octane ZSR","007’s Aston Martin DB5","Armadillo","BMW 1 Series","BMW 1 Series RLE","Corlay","Fast 4WD","Fennec ZR-F","Ford F-150 RLE","Ford Mustang Mach-E RLE","Gizmo","Grog","Harbinger","Harbinger GXT","Hogsticker","Honda Civic Type R","Honda Civic Type R-LE","Jackal","Jeep Wrangler Rubicon","Jurassic Jeep Wrangler","Luigi NSR","Marauder","Mario NSR","Mudcat","Mudcat G1","Mudcat GXT","Outlaw","Outlaw GXT","Patty Wagon","Proteus","Road Hog XL","Scarab","Shokunin","Shokunin GXT","Sweet Tooth","Takumi RX-T","The Dark Knight Tumbler","Triton","Volkswagen Golf GTI","Volkswagen Golf GTI RLE","Vulcan","Xentari","Zippy"],
+  dominus:["Dominus","Dominus GT","BMW M240i","McLaren 570S","Diestro","Hotshot","Nissan Fairlady Z","Porsche 911 Turbo","Lamborghini Huracán STO","Imperator DT5","Werewolf","'89 Batmobile","007’s Aston Martin DBS","007’s Aston Martin Valhalla","Admiral","Aftershock","Batmobile (2022)","BMW M3 (E30)","BMW M4 GT3 EVO","Bumblebee","Chikara","Chikara G1","Chikara GXT","DeLorean Time Machine","Dodge Charger Daytona Scat Pack","Ecto-1","Fast & Furious Dodge Charger","Fast & Furious Dodge Charger SRT Hellcat","Ferrari 296 GTB","Ford Mustang GTD","Ford Mustang Shelby GT350R RLE","Gazella GT","Guardian","Guardian G1","Guardian GXT","Homer’s Car","Ice Charger","K.I.T.T.","Lamborghini Countach LPI 800-4","Lightning McQueen","Lockjaw","Maestro","Magnifique","Magnifique GXT","Mamba","Masamune","Maverick","Maverick G1","Maverick GXT","McLaren P1","Mercedes-AMG GT 63 S","Mercedes-Benz CLA","MR11","NASCAR Chevrolet Camaro","NASCAR Ford Mustang","NASCAR Next Gen Chevrolet Camaro (2022)","NASCAR Next Gen Ford Mustang (2022)","NASCAR Next Gen Toyota Camry (2022)","NASCAR Toyota Camry","Nemesis","Nissan Fairlady Z RLE","Nissan Z Performance Car","Peregrine TT","Porsche 911 GT3 RS","Porsche 911 Turbo RLE","Ripper","Ronin","Ronin G1","Ronin GXT","Samus’ Gunship","Scorpion","Tyranno","Tyranno GXT"],
+  plank:["'16 Batmobile","Mantis","Sentinel","Paladin","Centio V17","Artemis","Twin Mill III","Artemis GXT","Artemis G1","Bugatti Centodieci","Formula 1 2021","Formula 1 2022"],
+  breakout:["Breakout","Breakout Type-S","Animus GP","Cyclone","Komodo","Samurai","1966 Cadillac DeVille","Ace","Azura","Breakout X","Chevrolet Corvette Stingray","Chevrolet Corvette ZR1","Cyberpunk Quadra","Diesel","Emperor","Emperor II","Fast & Furious Mazda RX-7","Ferrari F40","Fuse","Mako","McLaren Senna","Megastar","Nexus","Nexus SC","Pontiac Firebird","Porsche 918 Spyder","Redline","Revolver","The Incredibile","Whiplash"],
+  hybrid:["Endo","'99 Nissan Skyline GT-R R34","Tesla Cybertruck","X-Devil","X-Devil MK2","Nimbus","Esper","Venom","Jäger 619 RS","Insidio","Beskar","Fast & Furious Pontiac Fiero","Hearse","Lamborghini Urus","Nissan Silvia","Nissan Silvia RLE","Nissan Skyline GT-R (R32)","Primo","R3MX","R3MX GXT","RAM 1500 RHO","Tygris","Void Burn"],
+  merc:["Merc","Battle Bus","Behemoth","Chevrolet Astro","Defender D7X-R","Ford Bronco Raptor RLE","Nomad","Nomad GXT","Recoil AV","Stampede","The Mystery Machine","Turtle Van"]
 };
 const CARS = Object.entries(LISTS).flatMap(([hb, n]) => n.map(name => ({ name, hb })));
 const carByName = n => CARS.find(c => c.name === n);
+const escapeCarName = n => n.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const HOW = {
   'Octane':'Default car, free from the start.','Fennec':'Blueprints, Item Shop (500 credits), Trade-Ins or Drops.','Backfire':'New Driver Challenges (F2P) or by playing matches.','Takumi':'Drops, Item Shop, Trade-Ins or Blueprints.','Dominus GT':'Blueprints, Item Shop (500 credits) or Trade-Ins.','Road Hog':'New Driver Challenges (F2P) or by playing matches.','Bone Shaker':'Item Shop (Hot Wheels DLC pack), occasionally available.','Dingo':'Blueprints (Auriga Series), Item Shop (500 credits), Trade-Ins or Drops.','Twinzer':'Blueprints, Trade-Ins or Item Shop.','Octane ZSR':'Blueprints (Champions Crate 4), Trade-Ins or Item Shop.',
   'Dominus':'Free for all players.','BMW M240i':'Item Shop, bundle: BMW M240i (1,100 credits).','McLaren 570S':'Item Shop, bundle: McLaren 570S (2,000 credits).','Diestro':'Blueprints (Ferocity Series), Item Shop (500 credits) or Trade-Ins.','Hotshot':'New Driver Challenges (F2P).','Nissan Fairlady Z':'Rocket Pass Premium, season 15. No longer available.','Porsche 911 Turbo':'Rocket Pass Premium, season 12. No longer available.','Lamborghini Huracán STO':'Item Shop, bundle: (2,000 credits).','Imperator DT5':'Blueprints (Velocity Crate), Trade-Ins or Item Shop.','Werewolf':'Blueprints (Victory Crate), Trade-Ins or Item Shop.',
@@ -245,7 +246,7 @@ const HOW = {
   'Merc':'Default car, free from the start.','Battle Bus':'Free on the Epic Games Store Add-Ons page (Llama-Rama event).'
 };
 const TOP = { octane:['Fennec','~72% of pros at the 2025 World Championship, per an estimate (classic Octane, ~18%)'], dominus:['Dominus','~7% of pros at the 2025 World Championship, per an estimate'], plank:["'16 Batmobile",'Historically the most popular DLC'], breakout:['Breakout','Occasional use'], hybrid:['Endo','Popular with freestylers'], merc:['Merc','Very niche use'] };
-const TOTAL = { octane:'37+', dominus:'50+', plank:'9', breakout:'6', hybrid:'13', merc:'2' };
+const TOTAL = { octane:'51', dominus:'73', plank:'12', breakout:'30', hybrid:'23', merc:'12' };
 const TOP10 = [
   ['Fennec','Octane','S','~72% at the 2025 Worlds (approx.)'],['Octane','Octane','S','~18% at the 2025 Worlds (approx.)'],['Dominus','Dominus','A','~7% at the 2025 Worlds (approx.)'],['Breakout','Breakout','A','Occasional use'],['Endo','Hybrid','A','Popular with freestylers'],
   ["'16 Batmobile",'Plank','B','Historically the #1 DLC'],['Mantis','Plank','B','Popular in OCE'],['Takumi','Octane','A','Used by alternative pros'],['Dingo','Octane','B','Growing in popularity'],["'99 Nissan Skyline GT-R R34",'Hybrid','A','Popular with Fast & Furious fans']
@@ -285,7 +286,7 @@ function figure(label, id, team) {
 }
 function panel(team) {
   const s = T[team];
-  const opts = Object.entries(LISTS).map(([k, n]) => `<optgroup label="${HB[k].name}">${n.map(x => `<option value="${x}" ${x===state[team]?'selected':''}>${x}</option>`).join('')}</optgroup>`).join('');
+  const opts = Object.entries(LISTS).map(([k, n]) => `<optgroup label="${HB[k].name}">${n.map(x => `<option value="${escapeCarName(x)}" ${x===state[team]?'selected':''}>${escapeCarName(x)}</option>`).join('')}</optgroup>`).join('');
   return `<section aria-label="${s.label}" class="clip-corner relative flex flex-col gap-5 border ${s.border} bg-card/80 p-5 backdrop-blur-sm sm:p-6 lg:sticky lg:top-6">
     <div class="absolute inset-x-0 top-0 h-0.5 ${s.bg} ${s.glow}"></div>
     <div class="flex items-center justify-between gap-3">
@@ -360,11 +361,11 @@ $('app').innerHTML = `
 // ================= INTERACTIVIDAD =================
 function card(team) {
   const s = T[team], car = carByName(state[team]), h = HB[car.hb];
-  const sib = LISTS[car.hb].join(', ');
+  const sib = LISTS[car.hb].filter(n => n !== car.name).slice(0, 10).map(escapeCarName).join(', ');
   const h4 = t => `<h4 class="font-display text-xs font-bold uppercase tracking-[0.2em]">${t}</h4>`;
   return `<article class="clip-corner relative flex flex-col gap-6 border ${s.border} bg-card/80 p-5 backdrop-blur-sm sm:p-7">
     <div class="absolute inset-y-0 left-0 w-1 ${s.bg} ${s.glow}"></div>
-    <header class="flex flex-col gap-1"><p class="font-display text-xs uppercase tracking-[0.25em] ${s.text}">${car.name} · ${h.tagline}</p>
+    <header class="flex flex-col gap-1"><p class="font-display text-xs uppercase tracking-[0.25em] ${s.text}">${escapeCarName(car.name)} · ${h.tagline}</p>
       <h3 class="font-display text-2xl font-black uppercase sm:text-3xl">Hitbox ${h.name}</h3></header>
     <p class="text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">${h.desc}</p>
     <div class="grid gap-6 md:grid-cols-2">
@@ -374,7 +375,7 @@ function card(team) {
     <div class="flex flex-col gap-3 border-t border-border pt-5">
       <h4 class="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.2em]"><span class="${s.text}">${ico(I.target)}</span> Best for</h4>
       <ul class="flex flex-wrap gap-2">${h.ideal.map(x => `<li class="rounded-sm border px-2.5 py-1 text-sm font-semibold uppercase tracking-wider ${s.tag}">${x}</li>`).join('')}</ul>
-      <p class="text-sm text-muted-foreground">Same hitbox: ${sib}</p></div></article>`;
+      <p class="text-sm text-muted-foreground">Same hitbox (examples): ${sib}</p></div></article>`;
 }
 
 function update() {
@@ -382,7 +383,7 @@ function update() {
   for (const t of ['blue', 'orange']) {
     const h = hbOf(t);
     $('tag-' + t).textContent = 'Hitbox ' + h.name;
-    $('how-' + t).textContent = HOW[state[t]] ? 'How to get it: ' + HOW[state[t]] : '';
+    $('how-' + t).textContent = HOW[state[t]] ? 'How to get it: ' + HOW[state[t]] : 'Availability not yet verified.';
     $('top-' + t).style.cssText = `width:${h.length/140*100}%;height:${h.width/95*100}%`;
     $('side-' + t).style.cssText = `width:${h.length/140*100}%;height:${h.height/95*100}%`;
     $('dims-' + t).innerHTML = [['Length',h.length.toFixed(1),'uu'],['Width',h.width.toFixed(1),'uu'],['Height',h.height.toFixed(1),'uu'],['Angle',(h.angle>0?'+':'')+h.angle.toFixed(2),'°']]
@@ -438,11 +439,11 @@ function buildExtra() {
   const explore = Object.entries(HB).map(([k, h]) => {
     const [top, why] = TOP[k];
     return `${box('flex flex-col gap-4')}
-      <header><h3 class="font-display text-xl font-black uppercase">Hitbox ${h.name}</h3><p class="text-sm text-muted-foreground">${h.tagline} · ${TOTAL[k]} cars</p></header>
+      <header><h3 class="font-display text-xl font-black uppercase">Hitbox ${h.name}</h3><p class="text-sm text-muted-foreground">${h.tagline} · ${TOTAL[k]} cars in the catalog</p></header>
       ${sketch(h)}
       <p class="text-base"><span class="font-semibold text-team-blue">Most used: ${top}.</span> <span class="text-muted-foreground">${why}.</span></p>
       <p class="text-sm text-muted-foreground">How to get it: ${HOW[top]}</p>
-      <p class="text-sm text-muted-foreground">Featured cars: ${LISTS[k].join(', ')}.</p>
+      <p class="text-sm text-muted-foreground">Featured cars: ${LISTS[k].slice(0, 10).map(escapeCarName).join(', ')}.</p>
       <div class="mt-auto flex gap-2">
         <button type="button" data-team="blue" data-car="${top}" class="flex-1 rounded-md border border-team-blue/40 bg-team-blue/10 px-3 py-2 font-display text-[11px] font-bold uppercase tracking-wider text-team-blue">${top} as A</button>
         <button type="button" data-team="orange" data-car="${top}" class="flex-1 rounded-md border border-team-orange/40 bg-team-orange/10 px-3 py-2 font-display text-[11px] font-bold uppercase tracking-wider text-team-orange">${top} as B</button>
@@ -450,7 +451,7 @@ function buildExtra() {
   }).join('');
   const rows = TOP10.map(([n, hb, tier, use], i) => `<tr class="border-t border-border"><td class="py-2 pr-3 font-display text-team-blue">${i+1}</td><td class="py-2 pr-3 font-semibold">${n}</td><td class="py-2 pr-3">${hb}</td><td class="py-2 pr-3 font-display">${tier}</td><td class="py-2 pr-3 text-muted-foreground">${use}</td><td class="py-2 text-muted-foreground">${HOW[n]}</td></tr>`).join('');
   $('extra').innerHTML =
-    `<p class="rounded-md border border-border bg-secondary/60 px-4 py-3 text-sm text-muted-foreground">Data as of October 1, 2026. Available cars, shop prices and pro usage change over time.</p>` +
+    `<p class="rounded-md border border-border bg-secondary/60 px-4 py-3 text-sm text-muted-foreground">Hitbox catalog based on <a href="https://www.epicgames.com/help/c-37599050/c-32343914/a20257614?lang=en-US" target="_blank" rel="noopener noreferrer" class="underline">Epic Games Support</a>, reviewed December 15, 2026. All catalog cars are selectable above; availability is not guaranteed. Other acquisition and pro usage data date from October 1, 2026 and may change.</p>` +
     sec('What the pros use', `${box()}<p class="mb-4 text-muted-foreground">The Fennec and the Octane share a hitbox, so over 90% of pros play with the Octane hitbox. There is no official statistic: the percentages are approximate (2025 World Championship, per a specialist site) and agree that the Fennec is the most used car.</p><ul class="flex flex-col gap-3">${pro}</ul></div>`) +
     sec('Explore the 6 hitboxes', `<div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">${explore}</div>`) +
     sec('The 10 most used cars', `${box('overflow-x-auto')}<table class="w-full min-w-[720px] text-left text-sm"><thead class="font-display text-xs uppercase tracking-wider text-muted-foreground"><tr><th class="pb-2">#</th><th class="pb-2">Car</th><th class="pb-2">Hitbox</th><th class="pb-2">Tier</th><th class="pb-2">Usage</th><th class="pb-2">How to get it</th></tr></thead><tbody>${rows}</tbody></table></div>`) +
