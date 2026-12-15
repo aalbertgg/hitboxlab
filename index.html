@@ -190,36 +190,36 @@ tailwind.config = { theme: { extend: {
 // ================= BASE DE DATOS =================
 const PERF = { control:'Control de balón', aerial:'Juego aéreo', fifty:'Choques 50/50', reach:'Alcance de tiro', stability:'Estabilidad' };
 const HB = {
-  octane: { ...HITBOX_DATA.hitboxes.octane, tagline:'La todoterreno',
-    desc:'Hitbox compacta y alta, casi cúbica. Es la más equilibrada del juego y la favorita de la escena competitiva gracias a su versatilidad en cualquier posición.',
-    pros:['Gran altura que facilita los 50/50 y bloquear tiros','Rotación aérea muy predecible por su forma compacta','Excelente para dribbles en el techo y control cercano'],
-    cons:['Menor longitud: cuesta más alcanzar balones lejanos','Tiros potentes algo menos fáciles que con hitboxes largas'],
-    ideal:['Jugadores polivalentes','Aéreos','Dribbling'] },
-  dominus: { ...HITBOX_DATA.hitboxes.dominus, tagline:'Maestra del flick',
-    desc:'Larga y plana, con un morro amplio que genera golpes muy potentes. Ideal para quienes buscan tiros fuertes y flicks devastadores.',
-    pros:['Superficie superior plana perfecta para flicks','Golpes potentes gracias a su longitud','Buen alcance en tiros y despejes'],
-    cons:['Menor altura: pierde más 50/50 frente a Octane o Merc','Giros en el aire algo más lentos por su longitud'],
-    ideal:['Delanteros','Flicks','Tiros potentes'] },
-  plank: { ...HITBOX_DATA.hitboxes.plank, tagline:'Plana y letal',
-    desc:'La hitbox más baja y ancha del juego. Su perfil tan plano la convierte en una tabla perfecta para pinches, desvíos y tiros al ras del suelo.',
-    pros:['Máximo alcance frontal para desvíos y redirecciones','Perfil muy bajo ideal para pinches y tiros rasos','Gran anchura para cubrir más portería'],
-    cons:['La más débil en 50/50 por su poca altura','Control de balón en el techo más difícil'],
-    ideal:['Pinches','Redirecciones','Juego ofensivo'] },
-  breakout: { ...HITBOX_DATA.hitboxes.breakout, tagline:'Precisión afilada',
-    desc:'La hitbox más larga y estrecha. Su morro puntiagudo permite golpes muy precisos y controlados, aunque exige más puntería.',
-    pros:['La mayor longitud del juego para llegar a todo','Golpes precisos por su punta estrecha','Excelente para tiros de volea y aéreos lejanos'],
-    cons:['Estrecha: más fácil fallar el balón por los lados','Débil en choques directos y 50/50'],
-    ideal:['Tiradores precisos','Aéreos largos','Voleas'] },
-  hybrid: { ...HITBOX_DATA.hitboxes.hybrid, tagline:'Lo mejor de ambos mundos',
-    desc:'Un punto medio entre Octane y Dominus: casi tan larga como la Dominus pero con más altura. Ofrece equilibrio entre control y potencia.',
-    pros:['Balance entre altura para 50/50 y longitud para tiros','Muy consistente en el juego aéreo','Buena para flicks sin sacrificar defensa'],
-    cons:['No destaca en ninguna faceta específica','Algo menos ágil que la Octane en giros cortos'],
-    ideal:['Equilibrio','Mediocampistas','Air dribbles'] },
-  merc: { ...HITBOX_DATA.hitboxes.merc, tagline:'El tanque',
-    desc:'La hitbox más alta del juego, con forma de furgoneta. Domina los choques, los bloqueos y las demoliciones, pero es menos ágil en el aire.',
-    pros:['La mayor altura: gana la mayoría de 50/50','Perfecta para bloquear tiros y defender','Muy estable en demoliciones y juego físico'],
-    cons:['La más estrecha: menor superficie lateral','Menos precisa y ágil en jugadas aéreas'],
-    ideal:['Defensa','Demoliciones','Juego físico'] }
+  octane: { ...HITBOX_DATA.hitboxes.octane, tagline:"Compacta y alta",
+    desc:"Es la hitbox más corta y la segunda más alta de las seis. Su geometría compacta permite explorar contactos cercanos, aunque el control depende de la técnica y familiaridad.",
+    pros:["Segunda mayor altura","Anchura cercana a la de Plank","Perfil compacto para practicar control cercano"],
+    cons:["Menor longitud total","El ajuste visual varía entre carrocerías"],
+    ideal:["Control cercano","Aéreos","Juego versátil"] },
+  dominus: { ...HITBOX_DATA.hitboxes.dominus, tagline:"Larga y baja",
+    desc:"Más larga y baja que Octane. La geometría cambia los puntos de contacto disponibles para flicks y tiros; no demuestra una potencia intrínseca mayor.",
+    pros:["Mayor longitud que Octane, Hybrid y Merc","Perfil bajo para experimentar con flicks","Más ancha que Hybrid, Breakout y Merc"],
+    cons:["Menor altura que Octane, Hybrid y Merc","Los 50/50 dependen de la velocidad, orientación y contacto"],
+    ideal:["Flicks","Tiros","Contactos largos"] },
+  plank: { ...HITBOX_DATA.hitboxes.plank, tagline:"Ancha y plana",
+    desc:"Es la hitbox más baja y ancha, y la segunda más larga. Su geometría puede favorecer determinados contactos bajos, sin garantizar pinches ni victorias en choques.",
+    pros:["Mayor anchura total","Segunda mayor longitud","Perfil bajo para experimentar con redirecciones"],
+    cons:["Menor altura total","Menor cobertura vertical a igual posición y orientación"],
+    ideal:["Pinches","Redirecciones","Contactos rasos"] },
+  breakout: { ...HITBOX_DATA.hitboxes.breakout, tagline:"Larga y estrecha",
+    desc:"Tiene la mayor longitud y la segunda menor anchura. La caja de colisión no tiene una punta física por el mero hecho de que la carrocería parezca afilada.",
+    pros:["Mayor longitud total","Perfil bajo para probar contactos longitudinales","Geometría diferenciada para practicar con coches largos"],
+    cons:["Segunda menor anchura","Menor altura que Octane, Hybrid, Dominus y Merc"],
+    ideal:["Redirecciones","Voleas","Contactos longitudinales"] },
+  hybrid: { ...HITBOX_DATA.hitboxes.hybrid, tagline:"Dimensiones intermedias",
+    desc:"Es más larga que Octane y más alta que Dominus. Combina dimensiones de ambos tipos sin demostrar una ventaja universal de control o agilidad.",
+    pros:["Mayor longitud que Octane y Merc","Mayor altura que Dominus, Plank y Breakout","Dimensiones intermedias para experimentar"],
+    cons:["Menor altura que Octane y Merc","Menor anchura que Octane, Dominus y Plank"],
+    ideal:["Juego versátil","Flicks","Control aéreo"] },
+  merc: { ...HITBOX_DATA.hitboxes.merc, tagline:"Alta y estrecha",
+    desc:"Es la hitbox más alta y estrecha. Su altura puede favorecer determinados bloqueos, pero no demuestra que gane más 50/50 o consiga más demoliciones.",
+    pros:["Mayor altura total","Mayor longitud que Octane","Mayor cobertura vertical a igual posición y orientación"],
+    cons:["Menor anchura total","Menor longitud que Dominus, Plank, Breakout y Hybrid"],
+    ideal:["Bloqueos","Contactos verticales","Defensa"] }
 };
 const LISTS = HITBOX_DATA.lists;
 const CARS = Object.entries(LISTS).flatMap(([hb, n]) => n.map(name => ({ name, hb })));
@@ -391,11 +391,11 @@ function card(team) {
       <h3 class="font-display text-2xl font-black uppercase sm:text-3xl">Hitbox ${h.name}</h3></header>
     <p class="text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">${h.desc}</p>
     <div class="grid gap-6 md:grid-cols-2">
-      <div class="flex flex-col gap-3">${h4('Ventajas')}<ul class="flex flex-col gap-2.5">${h.pros.map(x => `<li class="flex gap-2.5 text-base leading-snug"><span class="mt-0.5 shrink-0 ${s.text}">${ico(I.check)}</span><span>${x}</span></li>`).join('')}</ul></div>
-      <div class="flex flex-col gap-3">${h4('Desventajas')}<ul class="flex flex-col gap-2.5">${h.cons.map(x => `<li class="flex gap-2.5 text-base leading-snug text-muted-foreground"><span class="mt-0.5 shrink-0">${ico(I.minus)}</span><span>${x}</span></li>`).join('')}</ul></div>
+      <div class="flex flex-col gap-3">${h4('Posibles ventajas')}<ul class="flex flex-col gap-2.5">${h.pros.map(x => `<li class="flex gap-2.5 text-base leading-snug"><span class="mt-0.5 shrink-0 ${s.text}">${ico(I.check)}</span><span>${x}</span></li>`).join('')}</ul></div>
+      <div class="flex flex-col gap-3">${h4('Limitaciones geométricas')}<ul class="flex flex-col gap-2.5">${h.cons.map(x => `<li class="flex gap-2.5 text-base leading-snug text-muted-foreground"><span class="mt-0.5 shrink-0">${ico(I.minus)}</span><span>${x}</span></li>`).join('')}</ul></div>
     </div>
     <div class="flex flex-col gap-3 border-t border-border pt-5">
-      <h4 class="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.2em]"><span class="${s.text}">${ico(I.target)}</span> Ideal para</h4>
+      <h4 class="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.2em]"><span class="${s.text}">${ico(I.target)}</span> Estilos que puedes explorar</h4>
       <ul class="flex flex-wrap gap-2">${h.ideal.map(x => `<li class="rounded-sm border px-2.5 py-1 text-sm font-semibold uppercase tracking-wider ${s.tag}">${x}</li>`).join('')}</ul>
       <p class="text-sm text-muted-foreground">Misma hitbox (ejemplos): ${sib}</p></div></article>`;
 }
@@ -432,7 +432,7 @@ function update() {
   $('scoreB').textContent = `${plural(wB)} · OVR ${Math.round(sB / n)}`;
   const same = hA === hB, p = $('same');
   p.classList.toggle('hidden', !same);
-  p.innerHTML = same ? (new Set([state.blue, state.orange]).size === 2 && [state.blue, state.orange].includes('Octane') && [state.blue, state.orange].includes('Fennec') ? `Octane y Fennec comparten exactamente la hitbox <strong class="text-foreground">${hA.name}</strong>: sus físicas son idénticas. Lo que cambia es la forma visual de la carrocería, y eso puede hacer que algunos jugadores perciban los contactos de manera diferente.` : `Ambos coches comparten la hitbox <strong class="text-foreground">${hA.name}</strong>: en el juego se comportan de forma idéntica. La elección es visual.`) : '';
+  p.innerHTML = same ? (new Set([state.blue, state.orange]).size === 2 && [state.blue, state.orange].includes('Octane') && [state.blue, state.orange].includes('Fennec') ? `Octane y Fennec comparten exactamente la hitbox <strong class="text-foreground">${hA.name}</strong>: comparten esta geometría de colisión. Lo que cambia es la forma visual de la carrocería, y eso puede hacer que algunos jugadores perciban los contactos de manera diferente.` : `Ambos coches comparten la hitbox <strong class="text-foreground">${hA.name}</strong>: sus dimensiones nominales de colisión coinciden. El ajuste visual y la familiaridad pueden cambiar la percepción de los contactos.`) : '';
   $('cards').innerHTML = card('blue') + card('orange');
   syncUrl();
 }

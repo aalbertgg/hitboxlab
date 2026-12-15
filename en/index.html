@@ -190,36 +190,36 @@ tailwind.config = { theme: { extend: {
 // ================= BASE DE DATOS =================
 const PERF = { control:'Ball control', aerial:'Aerial play', fifty:'50/50 challenges', reach:'Shot reach', stability:'Stability' };
 const HB = {
-  octane: { ...HITBOX_DATA.hitboxes.octane, tagline:'The all-rounder',
-    desc:'Compact and tall, almost cubic. The most balanced hitbox in the game and the favorite of the competitive scene thanks to its versatility in any position.',
-    pros:['Great height that helps win 50/50s and block shots','Very predictable aerial rotation thanks to its compact shape','Excellent for ceiling dribbles and close control'],
-    cons:['Shorter length: harder to reach distant balls','Powerful shots are slightly harder than with long hitboxes'],
-    ideal:['All-round players','Aerials','Dribbling'] },
-  dominus: { ...HITBOX_DATA.hitboxes.dominus, tagline:'Flick master',
-    desc:'Long and flat, with a wide nose that produces very powerful hits. Ideal for players who want strong shots and devastating flicks.',
-    pros:['Flat top surface, perfect for flicks','Powerful hits thanks to its length','Good reach on shots and clears'],
-    cons:['Lower height: loses more 50/50s against Octane or Merc','Slightly slower aerial turns because of its length'],
-    ideal:['Strikers','Flicks','Powerful shots'] },
-  plank: { ...HITBOX_DATA.hitboxes.plank, tagline:'Flat and deadly',
-    desc:'The lowest and widest hitbox in the game. Its very flat profile makes it a perfect board for pinches, deflections and ground-level shots.',
-    pros:['Maximum front reach for deflections and redirects','Very low profile, ideal for pinches and ground shots','Great width to cover more of the goal'],
-    cons:['The weakest in 50/50s because of its low height','Ceiling ball control is harder'],
-    ideal:['Pinches','Redirects','Offensive play'] },
-  breakout: { ...HITBOX_DATA.hitboxes.breakout, tagline:'Sharp precision',
-    desc:'The longest, narrow hitbox. Its pointed nose allows very precise, controlled hits, although it demands better aim.',
-    pros:['The longest length in the game, to reach everything','Precise hits thanks to its narrow tip','Excellent for volleys and long aerials'],
-    cons:['Narrow: easier to miss the ball on the sides','Weak in direct collisions and 50/50s'],
-    ideal:['Precise shooters','Long aerials','Volleys'] },
-  hybrid: { ...HITBOX_DATA.hitboxes.hybrid, tagline:'The best of both worlds',
-    desc:'A middle ground between Octane and Dominus: almost as long as the Dominus but taller. It balances control and power.',
-    pros:['Balance between height for 50/50s and length for shots','Very consistent in aerial play','Good for flicks without sacrificing defense'],
-    cons:['Does not stand out in any specific area','Slightly less agile than the Octane in tight turns'],
-    ideal:['Balance','Midfielders','Air dribbles'] },
-  merc: { ...HITBOX_DATA.hitboxes.merc, tagline:'The tank',
-    desc:'The tallest hitbox in the game, shaped like a van. It dominates collisions, blocks and demolitions, but is less agile in the air.',
-    pros:['The greatest height: wins most 50/50s','Perfect for blocking shots and defending','Very stable in demolitions and physical play'],
-    cons:['The narrowest: smaller side surface','Less precise and agile in aerial plays'],
-    ideal:['Defense','Demolitions','Physical play'] }
+  octane: { ...HITBOX_DATA.hitboxes.octane, tagline:"Compact and tall",
+    desc:"It is the shortest and second-tallest of the six hitboxes. Its compact geometry is useful for exploring close contacts, but control depends on technique and familiarity.",
+    pros:["Second-greatest height","Width close to Plank","Compact profile for practicing close control"],
+    cons:["Smallest overall length","Visual fit varies between bodies"],
+    ideal:["Close control","Aerials","Versatile play"] },
+  dominus: { ...HITBOX_DATA.hitboxes.dominus, tagline:"Long and low",
+    desc:"Longer and lower than Octane. Its geometry changes the contact points available for flicks and shots; it does not establish intrinsically greater shot power.",
+    pros:["Longer than Octane, Hybrid and Merc","Low profile for experimenting with flicks","Wider than Hybrid, Breakout and Merc"],
+    cons:["Lower than Octane, Hybrid and Merc","50/50 outcomes depend on speed, orientation and contact"],
+    ideal:["Flicks","Shots","Long contacts"] },
+  plank: { ...HITBOX_DATA.hitboxes.plank, tagline:"Wide and flat",
+    desc:"The lowest and widest hitbox, and the second-longest. Its geometry may suit certain low contacts without guaranteeing pinches or challenge wins.",
+    pros:["Greatest overall width","Second-greatest length","Low profile for experimenting with redirects"],
+    cons:["Smallest overall height","Less vertical coverage at equal position and orientation"],
+    ideal:["Pinches","Redirects","Low contacts"] },
+  breakout: { ...HITBOX_DATA.hitboxes.breakout, tagline:"Long and narrow",
+    desc:"It has the greatest length and second-smallest width. A pointed visual body does not imply a pointed physical hitbox.",
+    pros:["Greatest overall length","Low profile for exploring longitudinal contacts","Distinct geometry for practicing with long cars"],
+    cons:["Second-smallest width","Lower than Octane, Hybrid, Dominus and Merc"],
+    ideal:["Redirects","Volleys","Longitudinal contacts"] },
+  hybrid: { ...HITBOX_DATA.hitboxes.hybrid, tagline:"Intermediate dimensions",
+    desc:"Longer than Octane and taller than Dominus. It combines dimensions of both types without establishing a universal control or agility advantage.",
+    pros:["Longer than Octane and Merc","Taller than Dominus, Plank and Breakout","Intermediate dimensions for experimenting"],
+    cons:["Lower than Octane and Merc","Narrower than Octane, Dominus and Plank"],
+    ideal:["Versatile play","Flicks","Aerial control"] },
+  merc: { ...HITBOX_DATA.hitboxes.merc, tagline:"Tall and narrow",
+    desc:"The tallest and narrowest hitbox. Its height may help with certain blocks but does not establish a higher 50/50 win rate or demolition rate.",
+    pros:["Greatest overall height","Longer than Octane","Greater vertical coverage at equal position and orientation"],
+    cons:["Smallest overall width","Shorter than Dominus, Plank, Breakout and Hybrid"],
+    ideal:["Blocks","Vertical contacts","Defense"] }
 };
 const LISTS = HITBOX_DATA.lists;
 const CARS = Object.entries(LISTS).flatMap(([hb, n]) => n.map(name => ({ name, hb })));
@@ -391,11 +391,11 @@ function card(team) {
       <h3 class="font-display text-2xl font-black uppercase sm:text-3xl">Hitbox ${h.name}</h3></header>
     <p class="text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">${h.desc}</p>
     <div class="grid gap-6 md:grid-cols-2">
-      <div class="flex flex-col gap-3">${h4('Advantages')}<ul class="flex flex-col gap-2.5">${h.pros.map(x => `<li class="flex gap-2.5 text-base leading-snug"><span class="mt-0.5 shrink-0 ${s.text}">${ico(I.check)}</span><span>${x}</span></li>`).join('')}</ul></div>
-      <div class="flex flex-col gap-3">${h4('Drawbacks')}<ul class="flex flex-col gap-2.5">${h.cons.map(x => `<li class="flex gap-2.5 text-base leading-snug text-muted-foreground"><span class="mt-0.5 shrink-0">${ico(I.minus)}</span><span>${x}</span></li>`).join('')}</ul></div>
+      <div class="flex flex-col gap-3">${h4('Potential strengths')}<ul class="flex flex-col gap-2.5">${h.pros.map(x => `<li class="flex gap-2.5 text-base leading-snug"><span class="mt-0.5 shrink-0 ${s.text}">${ico(I.check)}</span><span>${x}</span></li>`).join('')}</ul></div>
+      <div class="flex flex-col gap-3">${h4('Geometric trade-offs')}<ul class="flex flex-col gap-2.5">${h.cons.map(x => `<li class="flex gap-2.5 text-base leading-snug text-muted-foreground"><span class="mt-0.5 shrink-0">${ico(I.minus)}</span><span>${x}</span></li>`).join('')}</ul></div>
     </div>
     <div class="flex flex-col gap-3 border-t border-border pt-5">
-      <h4 class="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.2em]"><span class="${s.text}">${ico(I.target)}</span> Best for</h4>
+      <h4 class="flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.2em]"><span class="${s.text}">${ico(I.target)}</span> Play styles to explore</h4>
       <ul class="flex flex-wrap gap-2">${h.ideal.map(x => `<li class="rounded-sm border px-2.5 py-1 text-sm font-semibold uppercase tracking-wider ${s.tag}">${x}</li>`).join('')}</ul>
       <p class="text-sm text-muted-foreground">Same hitbox (examples): ${sib}</p></div></article>`;
 }
@@ -432,7 +432,7 @@ function update() {
   $('scoreB').textContent = `${plural(wB)} · OVR ${Math.round(sB / n)}`;
   const same = hA === hB, p = $('same');
   p.classList.toggle('hidden', !same);
-  p.innerHTML = same ? (new Set([state.blue, state.orange]).size === 2 && [state.blue, state.orange].includes('Octane') && [state.blue, state.orange].includes('Fennec') ? `Octane and Fennec share exactly the same <strong class="text-foreground">${hA.name}</strong> hitbox: their physics are identical. What changes is the visual body shape, which can make some players perceive contacts differently.` : `Both cars share the <strong class="text-foreground">${hA.name}</strong> hitbox: in game they behave identically. The difference is visual.`) : '';
+  p.innerHTML = same ? (new Set([state.blue, state.orange]).size === 2 && [state.blue, state.orange].includes('Octane') && [state.blue, state.orange].includes('Fennec') ? `Octane and Fennec share exactly the same <strong class="text-foreground">${hA.name}</strong> hitbox: they share this collision geometry. What changes is the visual body shape, which can make some players perceive contacts differently.` : `Both cars share the <strong class="text-foreground">${hA.name}</strong> hitbox: their nominal collision dimensions match. Visual fit and familiarity can affect how contacts feel.`) : '';
   $('cards').innerHTML = card('blue') + card('orange');
   syncUrl();
 }
