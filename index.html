@@ -246,7 +246,7 @@ const HOW = {
   'Merc':'Coche por defecto, gratis desde el inicio.','Battle Bus':'Gratis en la página de Add-Ons de Epic Games Store (evento Llama-Rama).'
 };
 const TOP = { octane:['Fennec','~72% de los pros en el Mundial 2025, según una estimación (Octane clásico, ~18%)'], dominus:['Dominus','~7% de los pros en el Mundial 2025, según una estimación'], plank:["'16 Batmobile",'Históricamente el DLC más popular'], breakout:['Breakout','Uso ocasional'], hybrid:['Endo','Popular entre freestylers'], merc:['Merc','Uso muy nicho'] };
-const TOTAL = { octane:'51', dominus:'73', plank:'12', breakout:'30', hybrid:'23', merc:'12' };
+const TOTAL = Object.fromEntries(Object.entries(LISTS).map(([key, cars]) => [key, cars.length]));
 const TOP10 = [
   ['Fennec','Octane','S','~72% en el Mundial 2025 (aprox.)'],['Octane','Octane','S','~18% en el Mundial 2025 (aprox.)'],['Dominus','Dominus','A','~7% en el Mundial 2025 (aprox.)'],['Breakout','Breakout','A','Uso ocasional'],['Endo','Hybrid','A','Popular entre freestylers'],
   ["'16 Batmobile",'Plank','B','Históricamente #1 DLC'],['Mantis','Plank','B','Popular en OCE'],['Takumi','Octane','A','Uso por pros alternativos'],['Dingo','Octane','B','Creciendo en popularidad'],["'99 Nissan Skyline GT-R R34",'Hybrid','A','Popular entre fans de Fast & Furious']
