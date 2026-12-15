@@ -1,0 +1,33 @@
+/* Grouped car picker: compact, in-flow dropdown to avoid clipping in the car cards. */
+.car-picker{--picker-accent:#33b5ff;min-width:0;width:100%;position:relative}
+.car-picker[data-picker-team="orange"]{--picker-accent:#ff8a3d}
+.car-picker [hidden]{display:none!important}
+.car-picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:.65rem;width:100%;height:3.5rem;padding:0 1rem;border:2px solid color-mix(in srgb,var(--picker-accent) 50%,transparent);border-radius:.375rem;background:rgba(11,15,31,.7);color:#eef2fb;cursor:pointer;text-align:left}
+.car-picker-current{font-family:Orbitron,system-ui,sans-serif;font-size:clamp(.84rem,1.2vw,1.125rem);font-weight:700;letter-spacing:.045em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.car-picker-chevron{flex:0 0 .58rem;width:.58rem;height:.58rem;border-right:2px solid #9aa5c0;border-bottom:2px solid #9aa5c0;transform:rotate(45deg);transition:transform .18s ease}
+.car-picker-trigger[aria-expanded="true"] .car-picker-chevron{transform:rotate(225deg)}
+.car-picker-menu{margin-top:.45rem;background:#121830;border:1px solid #1f2a48;border-radius:.5rem;padding:.45rem;box-shadow:0 10px 24px rgba(0,0,0,.24)}
+.car-picker-search{width:100%;min-width:0;background:#0b0f1f;color:#eef2fb;border:1px solid #33405f;border-radius:.35rem;padding:.55rem .65rem;font-size:1rem}
+.car-picker-search::placeholder{color:#9aa5c0}
+.car-picker-groups{margin-top:.4rem;max-height:min(20rem,45vh);overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#33405f #121830}
+.car-picker-group+.car-picker-group{border-top:1px solid #1f2a48}
+.car-picker-group-toggle{display:flex;align-items:center;gap:.55rem;width:100%;padding:.65rem .6rem;color:#eef2fb;text-align:left;cursor:pointer;border-radius:.3rem}
+.car-picker-group-name{flex:1;font-family:Orbitron,system-ui,sans-serif;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.car-picker-count{color:#9aa5c0;font-size:.85rem;font-variant-numeric:tabular-nums}
+.car-picker-plus{position:relative;display:block;width:1rem;height:1rem;flex:0 0 1rem;color:var(--picker-accent);transform:rotate(0deg);transition:transform .32s cubic-bezier(.3,.1,.25,1)}
+.car-picker-group-toggle[aria-expanded="true"] .car-picker-plus{transform:rotate(180deg)}
+.car-picker-plus::before,.car-picker-plus::after{content:"";position:absolute;top:50%;left:50%;width:.78rem;height:2px;background:currentColor;border-radius:2px;transform:translate(-50%,-50%)}
+.car-picker-plus::after{transform:translate(-50%,-50%) rotate(90deg) scaleX(1);transition:transform .22s ease,opacity .22s ease}
+.car-picker-group-toggle[aria-expanded="true"] .car-picker-plus::after{transform:translate(-50%,-50%) rotate(90deg) scaleX(0);opacity:0;transition-delay:.10s}
+.car-picker-group-toggle[aria-expanded="true"]{color:var(--picker-accent);background:#1a2140}
+.car-picker-options{padding:.2rem 0 .35rem .45rem;border-left:1px solid #33405f;margin-left:.65rem}
+.car-picker-option{display:flex;align-items:center;justify-content:space-between;gap:.5rem;width:100%;min-height:2.5rem;padding:.4rem .55rem;text-align:left;line-height:1.2;font-size:1rem;color:#eef2fb;border-radius:.3rem;cursor:pointer;overflow-wrap:anywhere}
+.car-picker-option span:first-child{min-width:0}
+.car-picker-match{color:var(--picker-accent);background:transparent;font-weight:800;text-decoration:underline;text-underline-offset:.13em}
+.car-picker-check{visibility:hidden;color:var(--picker-accent);flex-shrink:0}
+.car-picker-option[aria-pressed="true"]{color:var(--picker-accent);background:#1a2140;font-weight:700}
+.car-picker-option[aria-pressed="true"] .car-picker-check{visibility:visible}
+.car-picker-trigger:hover,.car-picker-group-toggle:hover,.car-picker-option:hover{background:#1a2140}
+.car-picker :is(button,input):focus-visible{outline:2px solid var(--picker-accent);outline-offset:-2px}
+.car-picker-empty{padding:.75rem .55rem;color:#9aa5c0}
+@media(prefers-reduced-motion:reduce){.car-picker-chevron,.car-picker-plus,.car-picker-plus::after{transition:none!important}}
