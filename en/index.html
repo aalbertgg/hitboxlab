@@ -181,7 +181,7 @@ tailwind.config = { theme: { extend: {
         Buy me a coffee</a>
     </div>
     <p><strong class="text-foreground">Unofficial fan site.</strong> Not affiliated with, sponsored by or endorsed by Psyonix, Epic Games or Rocket League. Rocket League and the car names are trademarks of their respective owners.</p>
-    <p>Dimensions in Unreal units (uu). Performance ratings are indicative and based on each hitbox's shape. Cars that share a hitbox behave identically in game. Data compiled from community sources such as Rocket League Wiki, Dignitas and Esports Tales, as of September 2026: prices, car availability and RLCS percentages change often, so check the in-game shop before buying.</p>
+    <p>Dimensions in Unreal units (uu), from community measurements. Car-to-hitbox assignments follow Epic Games Support. Editorial ratings are provisional estimates, not official or experimental data. Shop availability and prices must be checked in game. <a href="https://rlhitboxes.com/details.html" target="_blank" rel="noopener noreferrer" class="underline">Measurement source</a>.</p>
   </footer>
 </main>
 
@@ -355,7 +355,7 @@ $('app').innerHTML = `
           <div class="flex min-w-0 flex-1 flex-col items-end"><span id="nameB" class="truncate max-w-full font-display text-lg font-black uppercase text-team-orange sm:text-2xl"></span><span id="scoreB" class="text-sm text-muted-foreground"></span></div>
         </div>
       </header>
-      <div class="flex flex-col gap-4">${h3('Performance')}<ul class="flex flex-col gap-5">${list('perf')}</ul></div>
+      <div class="flex flex-col gap-4">${h3('Editorial ratings · provisional')}<p class="text-xs text-muted-foreground">Historical manual estimates, not measured stats. OVR is the rounded mean of five equally weighted ratings. A higher score does not establish a physical advantage or win probability.</p><ul class="flex flex-col gap-5">${list('perf')}</ul></div>
       <div class="flex flex-col gap-4">${h3('Hitbox dimensions')}<ul class="flex flex-col gap-5">${list('dim')}</ul>
         <p class="text-center text-xs text-muted-foreground">Under each bar: difference B − A. For tilt the bars show the absolute value.</p></div>
       <p id="same" class="hidden rounded-md border border-border bg-secondary/60 px-4 py-3 text-center text-sm text-muted-foreground"></p>
@@ -426,7 +426,7 @@ function update() {
     const d = b - a, pct = a !== 0 ? d / Math.abs(a) * 100 : 0;
     $('dl-' + i).textContent = d === 0 ? 'No difference' : `B − A: ${r.delta(d)}` + (r.group === 'dim' && r.label !== 'Tilt' ? ` (${pct>0?'+':''}${pct.toFixed(1)}%)` : '');
   });
-  const plural = w => w + (w === 1 ? ' win' : ' wins');
+  const plural = w => w + ' / 5 higher';
   $('nameA').textContent = state.blue; $('nameB').textContent = state.orange;
   $('scoreA').textContent = `${plural(wA)} · OVR ${Math.round(sA / n)}`;
   $('scoreB').textContent = `${plural(wB)} · OVR ${Math.round(sB / n)}`;

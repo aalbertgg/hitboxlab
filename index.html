@@ -181,7 +181,7 @@ tailwind.config = { theme: { extend: {
         Invítame a un café</a>
     </div>
     <p><strong class="text-foreground">Web de fans, no oficial.</strong> No está afiliada, patrocinada ni respaldada por Psyonix, Epic Games ni Rocket League. Rocket League y los nombres de los coches son marcas de sus respectivos propietarios.</p>
-    <p>Dimensiones en unidades de Unreal (uu). Las valoraciones de rendimiento son orientativas y se basan en la forma de cada hitbox. Los coches que comparten hitbox se comportan igual en el juego. Datos recopilados de fuentes de la comunidad como Rocket League Wiki, Dignitas y Esports Tales, a septiembre de 2026: los precios, la disponibilidad de coches y los porcentajes del RLCS cambian con frecuencia, así que comprueba la tienda del juego antes de comprar.</p>
+    <p>Dimensiones en unidades de Unreal (uu), procedentes de mediciones de la comunidad. Clasificación de coches según la ayuda de Epic Games. Las valoraciones editoriales son provisionales, no datos oficiales ni experimentales. Consulta la disponibilidad y los precios en el juego. <a href="https://rlhitboxes.com/details.html" target="_blank" rel="noopener noreferrer" class="underline">Fuente de las mediciones</a>.</p>
   </footer>
 </main>
 
@@ -355,7 +355,7 @@ $('app').innerHTML = `
           <div class="flex min-w-0 flex-1 flex-col items-end"><span id="nameB" class="truncate max-w-full font-display text-lg font-black uppercase text-team-orange sm:text-2xl"></span><span id="scoreB" class="text-sm text-muted-foreground"></span></div>
         </div>
       </header>
-      <div class="flex flex-col gap-4">${h3('Rendimiento')}<ul class="flex flex-col gap-5">${list('perf')}</ul></div>
+      <div class="flex flex-col gap-4">${h3('Valoraciones editoriales · provisionales')}<p class="text-xs text-muted-foreground">Estimaciones manuales históricas, no estadísticas medidas. OVR es la media redondeada de cinco valoraciones con igual peso. Una puntuación mayor no demuestra una ventaja física ni una probabilidad de ganar.</p><ul class="flex flex-col gap-5">${list('perf')}</ul></div>
       <div class="flex flex-col gap-4">${h3('Dimensiones de la hitbox')}<ul class="flex flex-col gap-5">${list('dim')}</ul>
         <p class="text-center text-xs text-muted-foreground">Debajo de cada barra: diferencia B − A. En la inclinación las barras muestran el valor absoluto.</p></div>
       <p id="same" class="hidden rounded-md border border-border bg-secondary/60 px-4 py-3 text-center text-sm text-muted-foreground"></p>
@@ -426,7 +426,7 @@ function update() {
     const d = b - a, pct = a !== 0 ? d / Math.abs(a) * 100 : 0;
     $('dl-' + i).textContent = d === 0 ? 'Sin diferencia' : `B − A: ${r.delta(d)}` + (r.group === 'dim' && r.label !== 'Inclinación' ? ` (${pct>0?'+':''}${pct.toFixed(1)}%)` : '');
   });
-  const plural = w => w + (w === 1 ? ' victoria' : ' victorias');
+  const plural = w => w + ' / 5 superiores';
   $('nameA').textContent = state.blue; $('nameB').textContent = state.orange;
   $('scoreA').textContent = `${plural(wA)} · OVR ${Math.round(sA / n)}`;
   $('scoreB').textContent = `${plural(wB)} · OVR ${Math.round(sB / n)}`;
