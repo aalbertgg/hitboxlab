@@ -15,6 +15,14 @@ for (const file of publicFiles) {
   fs.copyFileSync(path.join(root, file), dest);
 }
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
+const { renderInformationalContent } = require('./render-content.cjs');
+const sharedData = fs.readFileSync(path.join(root, 'assets', 'hitbox-data.js'), 'utf8');
+for (const page of ['index.html', 'en/index.html']) {
+  const dest = path.join(out, page);
+  const rendered = renderInformationalContent(fs.readFileSync(dest, 'utf8'), sharedData);
+  fs.writeFileSync(dest, rendered);
+  console.log(page + ': informational sections available in initial HTML');
+}
 for (const kind of ['comparator', 'profile']) {
   const css = path.join(out, 'assets', 'tailwind-' + kind + '.css');
   execFileSync(process.execPath, [require.resolve('tailwindcss/lib/cli.js'), '-c', 'tailwind.' + kind + '.cjs', '-i', 'styles/tailwind.css', '-o', css, '--minify'], { stdio: 'inherit' });
