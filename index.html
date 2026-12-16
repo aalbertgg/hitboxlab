@@ -450,7 +450,7 @@ function sketch(h) {
 const sec = (title, body) => `<section class="flex flex-col gap-5"><div class="flex items-center gap-4"><h2 class="shrink-0 font-display text-lg font-black uppercase tracking-wider sm:text-xl">${title}</h2><div class="h-px flex-1 bg-gradient-to-r from-team-blue/60 via-border to-team-orange/60"></div></div>${body}</section>`;
 const box = c => `<div class="clip-corner border border-border bg-card/80 p-5 backdrop-blur-sm sm:p-6 ${c||''}">`;
 
-function buildExtra() {
+function renderExtra() {
 
   const explore = Object.entries(HB).map(([k, h]) => {
     const [top, why] = TOP[k];
@@ -466,8 +466,7 @@ function buildExtra() {
       </div></div>`;
   }).join('');
   const rows = EXAMPLES.map(n => `<tr class="border-t border-border"><td class="py-2 pr-3 font-semibold">${escapeCarName(n)}</td><td class="py-2 pr-3">${HB[carByName(n).hb].name}</td><td class="py-2 text-muted-foreground">${howFor(n)}</td></tr>`).join('');
-  $('extra').innerHTML =
-    `<p class="rounded-md border border-border bg-secondary/60 px-4 py-3 text-sm text-muted-foreground">Catálogo de hitboxes basado en <a href="https://www.epicgames.com/help/c-37599050/c-32343914/a20257614?lang=es-ES" target="_blank" rel="noopener noreferrer" class="underline">la ayuda de Epic Games</a>, revisado el 15 de diciembre de 2026. Todos los coches del catálogo se pueden seleccionar arriba; su disponibilidad no está garantizada. La información de adquisición distingue lanzamientos históricos de disponibilidad actual. Consulta los precios vigentes en el juego.</p>` +
+  return     `<p class="rounded-md border border-border bg-secondary/60 px-4 py-3 text-sm text-muted-foreground">Catálogo de hitboxes basado en <a href="https://www.epicgames.com/help/c-37599050/c-32343914/a20257614?lang=es-ES" target="_blank" rel="noopener noreferrer" class="underline">la ayuda de Epic Games</a>, revisado el 15 de diciembre de 2026. Todos los coches del catálogo se pueden seleccionar arriba; su disponibilidad no está garantizada. La información de adquisición distingue lanzamientos históricos de disponibilidad actual. Consulta los precios vigentes en el juego.</p>` +
     sec("¿Qué coches usan los profesionales?", `${box()}<p class="mb-3 text-base leading-relaxed text-muted-foreground">¿Qué coches eligen los profesionales y por qué? El Fennec y el Octane llevan años siendo opciones habituales en la RLCS. Comparten la hitbox Octane, pero las diferencias visuales y la familiaridad de cada jugador pueden influir en la percepción de los contactos. El Dominus también fue una opción destacada en temporadas anteriores. La popularidad competitiva no demuestra por sí sola que un coche sea físicamente superior.</p><p class="text-sm text-muted-foreground">Estamos trabajando en un análisis propio de repeticiones para ofrecer estadísticas de uso de coches más actualizadas por torneo.</p><p class="mt-3 text-xs text-muted-foreground">Contexto histórico: <a href="https://www.esports.net/wiki/guides/most-used-rocket-league-cars/" target="_blank" rel="noopener noreferrer" class="underline decoration-border underline-offset-4 hover:text-foreground">Esports.net (2024)</a>.</p></div>`) +
     sec('Explora los 6 hitboxes', `<div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">${explore}</div>`) +
     sec("Diez coches para explorar", `${box('overflow-x-auto')}<table class="w-full min-w-[560px] text-left text-sm"><thead class="font-display text-xs uppercase tracking-wider text-muted-foreground"><tr><th class="pb-2">Coche</th><th class="pb-2">Hitbox</th><th class="pb-2">Información de adquisición</th></tr></thead><tbody>${rows}</tbody></table></div>`) +
@@ -478,7 +477,8 @@ $('extra').addEventListener('click', e => {
   state[b.dataset.team] = b.dataset.car;
   update(); window.scrollTo({ top: 0, behavior: 'smooth' });
 });
-buildExtra();
+// Static content is generated at build time; keep a fallback for direct source previews.
+if (!$('extra').firstElementChild) $('extra').innerHTML = renderExtra();
 
 const EN = document.documentElement.lang === 'en';
 function comparisonQuery() {

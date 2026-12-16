@@ -450,7 +450,7 @@ function sketch(h) {
 const sec = (title, body) => `<section class="flex flex-col gap-5"><div class="flex items-center gap-4"><h2 class="shrink-0 font-display text-lg font-black uppercase tracking-wider sm:text-xl">${title}</h2><div class="h-px flex-1 bg-gradient-to-r from-team-blue/60 via-border to-team-orange/60"></div></div>${body}</section>`;
 const box = c => `<div class="clip-corner border border-border bg-card/80 p-5 backdrop-blur-sm sm:p-6 ${c||''}">`;
 
-function buildExtra() {
+function renderExtra() {
 
   const explore = Object.entries(HB).map(([k, h]) => {
     const [top, why] = TOP[k];
@@ -466,8 +466,7 @@ function buildExtra() {
       </div></div>`;
   }).join('');
   const rows = EXAMPLES.map(n => `<tr class="border-t border-border"><td class="py-2 pr-3 font-semibold">${escapeCarName(n)}</td><td class="py-2 pr-3">${HB[carByName(n).hb].name}</td><td class="py-2 text-muted-foreground">${howFor(n)}</td></tr>`).join('');
-  $('extra').innerHTML =
-    `<p class="rounded-md border border-border bg-secondary/60 px-4 py-3 text-sm text-muted-foreground">Hitbox catalog based on <a href="https://www.epicgames.com/help/c-37599050/c-32343914/a20257614?lang=en-US" target="_blank" rel="noopener noreferrer" class="underline">Epic Games Support</a>, reviewed December 15, 2026. All catalog cars are selectable above; availability is not guaranteed. Acquisition information distinguishes historical releases from current availability. Check live prices in game.</p>` +
+  return     `<p class="rounded-md border border-border bg-secondary/60 px-4 py-3 text-sm text-muted-foreground">Hitbox catalog based on <a href="https://www.epicgames.com/help/c-37599050/c-32343914/a20257614?lang=en-US" target="_blank" rel="noopener noreferrer" class="underline">Epic Games Support</a>, reviewed December 15, 2026. All catalog cars are selectable above; availability is not guaranteed. Acquisition information distinguishes historical releases from current availability. Check live prices in game.</p>` +
     sec("What cars do the pros use?", `${box()}<p class="mb-3 text-base leading-relaxed text-muted-foreground">Which cars do professional players choose, and why? Fennec and Octane have long been popular picks in RLCS. They share the Octane hitbox, but their visual differences and each player's familiarity can affect how contacts feel. Dominus was also a prominent choice in earlier seasons. Competitive popularity does not, by itself, prove that a car is physically superior.</p><p class="text-sm text-muted-foreground">We are working on our own replay-based analysis to provide more up-to-date car usage data by tournament.</p><p class="mt-3 text-xs text-muted-foreground">Historical context: <a href="https://www.esports.net/wiki/guides/most-used-rocket-league-cars/" target="_blank" rel="noopener noreferrer" class="underline decoration-border underline-offset-4 hover:text-foreground">Esports.net (2024)</a>.</p></div>`) +
     sec('Explore the 6 hitboxes', `<div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">${explore}</div>`) +
     sec("Ten cars to explore", `${box('overflow-x-auto')}<table class="w-full min-w-[560px] text-left text-sm"><thead class="font-display text-xs uppercase tracking-wider text-muted-foreground"><tr><th class="pb-2">Car</th><th class="pb-2">Hitbox</th><th class="pb-2">How to get them</th></tr></thead><tbody>${rows}</tbody></table></div>`) +
@@ -478,7 +477,8 @@ $('extra').addEventListener('click', e => {
   state[b.dataset.team] = b.dataset.car;
   update(); window.scrollTo({ top: 0, behavior: 'smooth' });
 });
-buildExtra();
+// Static content is generated at build time; keep a fallback for direct source previews.
+if (!$('extra').firstElementChild) $('extra').innerHTML = renderExtra();
 
 const EN = document.documentElement.lang === 'en';
 function comparisonQuery() {
