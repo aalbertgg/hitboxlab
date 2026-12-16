@@ -1,0 +1,21 @@
+/* Narrow screens: contain content without hiding document overflow. */
+@media (max-width: 767px) {
+  main, main > * { min-width: 0; max-width: 100%; }
+  main .grid > * { min-width: 0; }
+  main .flex > :where(div, section, article, header, form, fieldset, p, dl, ul, ol, figure) { min-width: 0; }
+  main :is(h1, h2, h3, p) { min-width: 0; overflow-wrap: anywhere; }
+  main :is(a, button).font-display { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  main > nav.flex.flex-wrap { justify-content: center; }
+  main > header { text-align: center; }
+  main > header > .flex.items-center { justify-content: center; }
+  main > header .text-balance { font-size: clamp(1.375rem, 6.4vw, 1.875rem); }
+  main > header .relative.grid > div:first-child > .flex { justify-content: center; }
+  main .flex.items-center:has(> h2.shrink-0) { flex-direction: column; gap: .625rem; }
+  main h2.shrink-0 { flex-shrink: 1; width: 100%; max-width: 100%; text-align: center; font-size: clamp(1rem, 4.4vw, 1.25rem); }
+  main .flex.items-center:has(> h2.shrink-0) > .h-px.flex-1 { flex: 0 0 1px; width: 100%; }
+  main section[aria-labelledby="featured-cars-title"] article > .grid > div:last-child { align-items: center; text-align: center; }
+  main #app, main #extra, main .overflow-x-auto { min-width: 0; max-width: 100%; }
+  main :is(label[for^="sel-"], [id^="tag-"]) { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+  main :is(input, select, textarea) { min-width: 0; max-width: 100%; }
+  main :is(img, svg) { max-width: 100%; }
+}
