@@ -15,6 +15,7 @@ for (const file of publicFiles) {
   fs.copyFileSync(path.join(root, file), dest);
 }
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
+require('./build-fonts.cjs').buildComparatorFonts(root, out);
 const { renderInformationalContent } = require('./render-content.cjs');
 const sharedData = fs.readFileSync(path.join(root, 'assets', 'hitbox-data.js'), 'utf8');
 for (const page of ['index.html', 'en/index.html']) {
