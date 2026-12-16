@@ -1,0 +1,39 @@
+// Build only public site files, preserving the existing URL structure.
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const root = path.resolve(__dirname, '..');
+process.chdir(root);
+const out = path.join(root, 'dist');
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(out, { recursive: true });
+const pages = ['index.html', 'en/index.html', 'coches/octane/index.html', 'en/cars/octane/index.html'];
+const publicFiles = [...pages, 'robots.txt', 'sitemap.xml', 'apple-touch-icon.png', 'favicon-32.png', 'favicon.svg', 'google5247de86612d0f5d.html', 'logo-mark.png', 'og-image.png'];
+for (const file of publicFiles) {
+  const dest = path.join(out, file);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.copyFileSync(path.join(root, file), dest);
+}
+fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
+for (const kind of ['comparator', 'profile']) {
+  const css = path.join(out, 'assets', 'tailwind-' + kind + '.css');
+  execFileSync(process.execPath, [require.resolve('tailwindcss/lib/cli.js'), '-c', 'tailwind.' + kind + '.cjs', '-i', 'styles/tailwind.css', '-o', css, '--minify'], { stdio: 'inherit' });
+  const result = fs.readFileSync(css, 'utf8');
+  for (const selector of ['.font-display', '.text-team-blue', '.text-team-orange', '.bg-card', '.grid', '.hidden', '.flex']) {
+    if (!result.includes(selector)) throw new Error('Missing utility ' + selector + ' in ' + kind);
+  }
+  if (kind === 'comparator') {
+    for (const selector of ['.bg-team-blue\\/15', '.bg-team-orange\\/15', '.opacity-70', '.lg\\:sticky']) {
+      if (!result.includes(selector)) throw new Error('Missing dynamic utility ' + selector);
+    }
+  }
+  console.log(kind + ': ' + Buffer.byteLength(result) + ' bytes CSS; required utilities present');
+}
+for (const page of pages) {
+  const html = fs.readFileSync(path.join(out, page), 'utf8');
+  if (html.includes('cdn.tailwindcss.com')) throw new Error('Unexpected Play CDN in ' + page);
+  for (const m of html.matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g)) {
+    if (!fs.existsSync(path.join(out, m[1].slice(1)))) throw new Error('Missing asset ' + m[1]);
+  }
+}
+console.log('All 4 HTML pages, assets, sitemap, robots and verification file ready.');
