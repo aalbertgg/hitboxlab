@@ -486,18 +486,52 @@ $('extra').addEventListener('click', e => {
 buildExtra();
 
 const EN = document.documentElement.lang === 'en';
+function comparisonQuery() {
+  return '?a=' + encodeURIComponent(state.blue) + '&b=' + encodeURIComponent(state.orange);
+}
+function defaultComparison() {
+  return state.blue === 'Octane' && state.orange === 'Dominus';
+}
 function syncUrl() {
+  // Keep the canonical homepage clean. Only retain comparison parameters for a non-default pair.
+  // Never rewrite the crawlable language links or discard a section anchor.
   try {
-    const q = '?a=' + encodeURIComponent(state.blue) + '&b=' + encodeURIComponent(state.orange);
-    history.replaceState(null, '', q);
-    document.querySelectorAll('nav a[hreflang]').forEach(a => { a.href = a.getAttribute('href').split('?')[0] + q; });
+    const url = new URL(location.href);
+    if (defaultComparison()) {
+      if (!url.searchParams.has('a') && !url.searchParams.has('b')) return;
+      url.searchParams.delete('a');
+      url.searchParams.delete('b');
+    } else {
+      url.searchParams.set('a', state.blue);
+      url.searchParams.set('b', state.orange);
+    }
+    const next = url.pathname + url.search + url.hash;
+    if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', next);
   } catch (e) {}
 }
+function comparisonShareUrl() {
+  const url = new URL(location.href);
+  url.searchParams.set('a', state.blue);
+  url.searchParams.set('b', state.orange);
+  url.hash = '';
+  return url.href;
+}
+// Preserve ordinary language-switch clicks without exposing comparison variants as crawlable links.
+// Modified clicks (new tab/window) retain the anchor's native clean destination.
+document.querySelectorAll('nav a[hreflang]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || defaultComparison()) return;
+    const target = new URL(link.getAttribute('href'), location.href);
+    target.search = comparisonQuery();
+    event.preventDefault();
+    location.assign(target.href);
+  });
+});
 const shareLabel = EN ? 'Copy link' : 'Copiar enlace';
 $('swap').insertAdjacentHTML('afterend', `<button id="share" type="button" class="mx-auto flex items-center gap-2 rounded-md border border-border bg-secondary px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:border-team-orange/60 hover:text-foreground">${ico(I.link)} <span id="share-t">${shareLabel}</span></button>`);
 $('share').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(location.href); $('share-t').textContent = EN ? 'Link copied' : 'Enlace copiado'; setTimeout(() => { $('share-t').textContent = shareLabel; }, 2000); }
-  catch (e) { window.prompt(EN ? 'Copy this link:' : 'Copia este enlace:', location.href); }
+  try { await navigator.clipboard.writeText(comparisonShareUrl()); $('share-t').textContent = EN ? 'Link copied' : 'Enlace copiado'; setTimeout(() => { $('share-t').textContent = shareLabel; }, 2000); }
+  catch (e) { window.prompt(EN ? 'Copy this link:' : 'Copia este enlace:', comparisonShareUrl()); }
 });
 const quickComparisons = $('quick-comparisons');
 if (quickComparisons) quickComparisons.addEventListener('click', e => {
