@@ -17,10 +17,12 @@ for (const file of publicFiles) {
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
 require('./build-fonts.cjs').buildComparatorFonts(root, out);
 const { renderInformationalContent } = require('./render-content.cjs');
+const { renderInitialComparator } = require('./render-comparator.cjs');
+const pickerCode = fs.readFileSync(path.join(root, 'assets', 'car-picker.js'), 'utf8');
 const sharedData = fs.readFileSync(path.join(root, 'assets', 'hitbox-data.js'), 'utf8');
 for (const page of ['index.html', 'en/index.html']) {
   const dest = path.join(out, page);
-  const rendered = renderInformationalContent(fs.readFileSync(dest, 'utf8'), sharedData);
+  const rendered = renderInitialComparator(renderInformationalContent(fs.readFileSync(dest, 'utf8'), sharedData), sharedData, pickerCode);
   fs.writeFileSync(dest, rendered);
   console.log(page + ': informational sections available in initial HTML');
 }
