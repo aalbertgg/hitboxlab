@@ -6,7 +6,7 @@ Revisión: 2026-12-15. No se ha consultado una tienda en vivo. Las referencias d
 
 - https://www.epicgames.com/help/c-37599050/c-32343914/a20257614?lang=es-ES
 - McLaren 765LT excluido temporalmente: el parche v2.80 cambió su preset sin especificar el nuevo. https://www.rocketleague.com/news/rocket-league-s25-patch-notes-v280
-- Dimensiones: mediciones de comunidad, https://rlhitboxes.com/details.html
+- Dimensiones e inclinaciones: mediciones comunitarias de Rocket Science / HalfwayDead, recopiladas por RLHitBoxes. Datos: https://github.com/jachee/rlhitboxes/blob/master/stats.json · Procedencia: https://github.com/jachee/rlhitboxes#readme. El 17 de diciembre de 2026 se contrastaron las 24 cifras (longitud, anchura, altura e inclinación de las seis hitboxes) con este archivo; coinciden con la base del sitio. No son mediciones oficiales de Epic Games ni una nueva medición propia.
 
 ## Adquisición histórica o plataforma
 
