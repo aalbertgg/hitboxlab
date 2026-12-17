@@ -333,7 +333,8 @@ const rowHTML = (r, i) => `<li class="flex flex-col gap-2">
 const list = g => ROWS.map((r, i) => r.group === g ? rowHTML(r, i) : '').join('');
 const h3 = t => `<h3 class="font-display text-xs font-bold uppercase tracking-[0.25em] text-muted-foreground">${t}</h3>`;
 
-$('app').innerHTML = `
+function renderComparator() {
+  return `
 <div class="grid items-start gap-6 lg:grid-cols-[1fr_minmax(0,1.35fr)_1fr]">
   ${panel('blue')}
   <div class="order-last flex flex-col gap-4 lg:order-none">
@@ -370,6 +371,11 @@ $('app').innerHTML = `
   <div class="h-px flex-1 bg-gradient-to-r from-team-blue/60 via-border to-team-orange/60"></div></div>
   <div id="cards" class="grid gap-6 md:grid-cols-2"></div>
 </section>`;
+}
+
+// Reuse the pre-rendered comparison on ordinary visits. Shared comparisons use the existing renderer.
+const prerenderedDefault = !!$('app').firstElementChild && state.blue === 'Octane' && state.orange === 'Dominus';
+if (!prerenderedDefault) $('app').innerHTML = renderComparator();
 
 // ================= INTERACTIVIDAD =================
 const carPickers = Object.fromEntries(['blue','orange'].map(team => [team, HitboxPicker.mount($('picker-' + team), name => {
@@ -525,7 +531,7 @@ document.querySelectorAll('nav a[hreflang]').forEach(link => {
   });
 });
 const shareLabel = EN ? 'Copy link' : 'Copiar enlace';
-$('swap').insertAdjacentHTML('afterend', `<button id="share" type="button" class="mx-auto flex items-center gap-2 rounded-md border border-border bg-secondary px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:border-team-orange/60 hover:text-foreground">${ico(I.link)} <span id="share-t">${shareLabel}</span></button>`);
+if (!$('share')) $('swap').insertAdjacentHTML('afterend', `<button id="share" type="button" class="mx-auto flex items-center gap-2 rounded-md border border-border bg-secondary px-4 py-2 font-display text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:border-team-orange/60 hover:text-foreground">${ico(I.link)} <span id="share-t">${shareLabel}</span></button>`);
 $('share').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(comparisonShareUrl()); $('share-t').textContent = EN ? 'Link copied' : 'Enlace copiado'; setTimeout(() => { $('share-t').textContent = shareLabel; }, 2000); }
   catch (e) { window.prompt(EN ? 'Copy this link:' : 'Copia este enlace:', comparisonShareUrl()); }
@@ -540,7 +546,8 @@ $('swap').addEventListener('click', () => {
   [state.blue, state.orange] = [state.orange, state.blue];
   update();
 });
-update();
+if (!prerenderedDefault) update();
+else syncUrl();
 
 // ================= FORMULARIO DE SUGERENCIAS =================
 const feedbackForm = $('feedback-form');
