@@ -15,6 +15,14 @@ for (const file of publicFiles) {
   fs.copyFileSync(path.join(root, file), dest);
 }
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
+// Render profile diagrams from their shared frame/scale and original body outlines.
+const { replaceProfileBlueprint } = require('./profile-blueprints.cjs');
+for (const page of pages.filter(p => /^(?:coches|en\/cars)\//.test(p))) {
+  const car = page.split('/').at(-2);
+  const lang = page.startsWith('en/') ? 'en' : 'es';
+  const dest = path.join(out, page);
+  fs.writeFileSync(dest, replaceProfileBlueprint(fs.readFileSync(dest, 'utf8'), car, lang));
+}
 require('./build-fonts.cjs').buildComparatorFonts(root, out);
 const { renderInformationalContent } = require('./render-content.cjs');
 const { renderInitialComparator } = require('./render-comparator.cjs');
