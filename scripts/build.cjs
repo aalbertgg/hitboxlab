@@ -7,7 +7,7 @@ process.chdir(root);
 const out = path.join(root, 'dist');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
-const pages = ['index.html', 'en/index.html', 'coches/octane/index.html', 'en/cars/octane/index.html'];
+const pages = ['index.html', 'en/index.html', 'coches/octane/index.html', 'en/cars/octane/index.html', 'coches/fennec/index.html', 'en/cars/fennec/index.html'];
 const publicFiles = [...pages, 'robots.txt', 'sitemap.xml', 'apple-touch-icon.png', 'favicon-32.png', 'favicon.svg', 'google5247de86612d0f5d.html', 'logo-mark.png', 'og-image.png'];
 for (const file of publicFiles) {
   const dest = path.join(out, file);
@@ -47,4 +47,4 @@ for (const page of pages) {
     if (!fs.existsSync(path.join(out, m[1].slice(1)))) throw new Error('Missing asset ' + m[1]);
   }
 }
-console.log('All 4 HTML pages, assets, sitemap, robots and verification file ready.');
+console.log('All ' + pages.length + ' HTML pages, assets, sitemap, robots and verification file ready.');
