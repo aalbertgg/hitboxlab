@@ -7,7 +7,7 @@ process.chdir(root);
 const out = path.join(root, 'dist');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
-const pages = ['index.html', 'en/index.html', 'coches/octane/index.html', 'en/cars/octane/index.html', 'coches/fennec/index.html', 'en/cars/fennec/index.html'];
+const pages = ['index.html', 'en/index.html', 'coches/octane/index.html', 'en/cars/octane/index.html', 'coches/fennec/index.html', 'en/cars/fennec/index.html', 'coches/dominus/index.html', 'en/cars/dominus/index.html'];
 const publicFiles = [...pages, 'robots.txt', 'sitemap.xml', 'apple-touch-icon.png', 'favicon-32.png', 'favicon.svg', 'google5247de86612d0f5d.html', 'logo-mark.png', 'og-image.png'];
 for (const file of publicFiles) {
   const dest = path.join(out, file);
@@ -19,6 +19,7 @@ fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true
 const { replaceProfileBlueprint } = require('./profile-blueprints.cjs');
 for (const page of pages.filter(p => /^(?:coches|en\/cars)\//.test(p))) {
   const car = page.split('/').at(-2);
+  if (car === 'dominus') continue; // Own inline three-view diagram and zoom controls.
   const lang = page.startsWith('en/') ? 'en' : 'es';
   const dest = path.join(out, page);
   fs.writeFileSync(dest, replaceProfileBlueprint(fs.readFileSync(dest, 'utf8'), car, lang));
