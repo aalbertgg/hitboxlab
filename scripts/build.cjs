@@ -19,7 +19,6 @@ fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true
 const { replaceProfileBlueprint } = require('./profile-blueprints.cjs');
 for (const page of pages.filter(p => /^(?:coches|en\/cars)\//.test(p))) {
   const car = page.split('/').at(-2);
-  if (car === 'dominus') continue; // Own inline three-view diagram and zoom controls.
   const lang = page.startsWith('en/') ? 'en' : 'es';
   const dest = path.join(out, page);
   fs.writeFileSync(dest, replaceProfileBlueprint(fs.readFileSync(dest, 'utf8'), car, lang));
